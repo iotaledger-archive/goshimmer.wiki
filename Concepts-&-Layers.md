@@ -15,10 +15,10 @@ A message is a core data type which reflects a vertex in the communication layer
 
 It contains following properties:
 * References to two other messages
-* A message sequence number from the node which issued the message
-* A payload/data which might be interpreted by upper layers
-* The issuer's public key
-* A signature of the IDs of the referenced messages, the issuer's public key, the issuing time, the sequence number and the payload.
+* Message sequence number from the node which issued the message
+* Payload/data which might be interpreted by upper layers
+* Issuer's public key
+* Signature of the IDs of the referenced messages, the issuer's public key, the issuing time, the sequence number and the payload.
 
 A message is gossiped when it becomes solid, meaning that its past history is known to the node. Messages currently must become solid within a 30 seconds time period, otherwise they are discarded.
 
@@ -50,7 +50,7 @@ Since on the communication layer the payloads do not impose any restriction on t
 
 The value layer operates solely on payloads of type value object. This layer has multiple responsibilities:
 * Forming the ledger state
-* Processing, validating, issuing transactions
+* Processing, validating and issuing transactions
 * Conflict detection
 * Conflict resolution via FPC
 * Forming a DAG made up from value objects
@@ -61,7 +61,36 @@ A value object is an object derived from a message containing a value object pay
 
 The two references express vouching for the referenced value objects, meaning that they are seen as valid from the PoV of the value object which references them.
 
+A value object is solid when its past cone is known and the contained transaction's inputs are known.
+
+A transaction can occur in multiple value objects. In that case we speak of reattachments.
+
 ### Transaction
+
+A transaction defines a transfer from unspent transaction outputs (UTXOs) to new outputs.
+
+It contains following properties:
+* Inputs
+* Outputs
+* Payload
+* Signatures
+
+These properties minus the signatures make up the "essence" bytes of the transactions. The signatures sign the essence bytes.
+
+A transactions’s byte layout is defined as:
+
+```
+inputs_count<uint32-4bytes>
+ (per input)->
+     address<33bytes>
+     utxo_id<32bytes>
+outputs_count<uint32-4bytes>
+ (per output)->
+     address<33bytes>
+     balances_count<uint32-4bytes>
+      (per balance)->
+          
+```
 
 #### UTXO
 
