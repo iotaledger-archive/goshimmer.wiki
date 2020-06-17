@@ -48,13 +48,26 @@ Since on the communication layer the payloads do not impose any restriction on t
 
 ## Value Layer
 
+The value layer operates solely on payloads of type value object. This layer has multiple responsibilities:
+* Forming the ledger state
+* Processing, validating, issuing transactions
+* Conflict detection
+* Conflict resolution via FPC
+* Forming a DAG made up from value objects
+* Tip-selection (on value object tips)
+
 ### Value Object
+A value object is an object derived from a message containing a value object payload. It references two other value objects and contains one transaction.
+
+The two references express vouching for the referenced value objects, meaning that they are seen as valid from the PoV of the value object which references them.
 
 ### Transaction
 
 #### UTXO
 
 ### Parallel reality based ledger state
+
+#### Conflict detection
 
 #### UTXO Graph
 
