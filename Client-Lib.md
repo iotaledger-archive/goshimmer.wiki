@@ -37,15 +37,28 @@ messageID, err := goshimAPI.Data([]byte("Hello GoShimmer World"))
 
 Note that there is no need to do any additional work, since things like tip-selection and other tasks are done by the node itself.
 
+##### Retrieve messages
+
 Of course, the message can then be retrieved via `FindMessageByID()`
 ```
 foundMsgs, err := goshimAPI.FindMessageByID([]string{messageID})
-errMustBeNil(err)
+if err != nil {
+    // return error
+}
 
-foundMsgs[0]
+// this might be nil if the message wasn't available
+message := foundMsgs[0]
+if message == nil {
+    // return error
+}
+
+// will print "Hello GoShimmer World"
+fmt.Println(string(message.Payload))
 ```
 
-TODO: Mention PoW
+Note that we're getting actual `Message` objects from this call which represent a vertex in the communication layer Tangle.
+
+**TODO: Mention PoW**
 
 
 ### Value Layer APIs
