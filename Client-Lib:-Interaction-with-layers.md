@@ -145,7 +145,7 @@ if err != nil {
 fmt.Println(txID)
 ```
 
-Note that the node will perform tip-selection and therefore decide the attachment location of the `Value Object` encapsulating the transaction itself.
+Note that the node will perform tip-selection itself and therefore decide the attachment location of the `Value Object` encapsulating the transaction.
 
 #### Retrieve UTXOs/balances
 
