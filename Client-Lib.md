@@ -188,3 +188,7 @@ tx := transaction.New(
         },
 }))
 ```
+
+The color will then be equivalent to the transaction ID.
+
+Note that coloring tokens doesn't increase/decrease the supply of tokens by any means. It merely colors the tokens and it is up to applications to interpret their intend.
