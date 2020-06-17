@@ -3,22 +3,48 @@
 
 GoShimmer abstracts node functionalities into different layers. Similar to other architectures, upper layers build on the provided functionality of the layers below them. A layer is merely the concept of creating a clear separation of concerns.
 
+Layers operate on payloads and it is up to the layer to react to the wanted payload types.
+
 ## Communication Layer
 
-The communication layer is the most primitive layer, as its job is to simply form a graph made out of messages which contain Payloads. As the name implies, Messages are communicated/gossiped throughout the entire network. Think of it as the "physical layer" in the OSI-model. This layer forms a DAG made up from the Messages as a each Message references two previous Messages.
+The communication layer is the most primitive layer, as its job is to simply form a graph made out of messages which contain payloads. As the name implies, messages are communicated/gossiped throughout the entire network. Think of it as the "physical layer" in the OSI-model. This layer forms a DAG made up from messages as a each message references two previous messages.
 
 ### Message
 
-A message is a core data type which reflects a vertex in the communication layer DAG.
+A message is a core data type which reflects a vertex in the communication layer [DAG](https://en.wikipedia.org/wiki/Directed_acyclic_graph).
 
 It contains following properties:
 * References to two other messages
-* A sequence number from the node which issued the message
+* A message sequence number from the node which issued the message
 * A payload/data which might be interpreted by upper layers
-* The issuer's public key.
-* A signature of the IDs of the references messages, the issuer's public key, the issuing time, the sequence number and the payload.
+* The issuer's public key
+* A signature of the IDs of the referenced messages, the issuer's public key, the issuing time, the sequence number and the payload.
 
-### Payload Types
+A message is gossiped when it becomes solid, meaning that its past history is known to the node. Messages currently must become solid within a 30 seconds time period, otherwise they are discarded.
+
+### Payloads
+
+As described above, a message contains a payload. In GoShimmer, there are 3 defined payload types, however, more such types can be defined by the users of the network.
+
+
+| Type ID | Name | Purpose |
+| -------- | -------- | -------- |
+| 0     | Data     | Holds raw bytes without any further meaning     |
+| 1     | Value Object     | Represents a value object for the value layer      |
+| 111     | DRNG Object     | Represents a DRNG object for the DRNG layer     |
+
+A payload's byte layout is defined as:
+```
+type<uint32-4bytes>
+length<uint32-4bytes>
+data<length bytes>
+```
+
+It is a upper layer's concern to listen for messages which hold specific payload types up on which the layer operates on.
+
+### Tip-Selection
+
+Since on the communication layer the payloads do not impose any restriction on the validity of a message, the tip-selection can simply operate on a pool of recent solid tips. However, in the future the tip-selector implementation might impose certain restrictions such as below-max-depth checks and so on.
 
 ## Value Layer
 
