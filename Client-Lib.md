@@ -1,0 +1,1 @@
+GoShimmer ships with a client library which communicates with the HTTP API.
