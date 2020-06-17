@@ -1,6 +1,6 @@
 > This guide is meant for developers familiar with the Go programming language.
 
-GoShimmer ships with a client Go library which communicates with the HTTP API. Please refer to the [godoc.org docs](https://godoc.org/github.com/iotaledger/goshimmer/client) for function/struct documentation.
+GoShimmer ships with a client Go library which communicates with the HTTP API. Please refer to the [godoc.org docs](https://godoc.org/github.com/iotaledger/goshimmer/client) for function/struct documentation. There is also a set of APIs which do not directly have anything to do with the different layers. Since they are so simple, simply extract their usage from the GoDocs.
 
 # Use the API
 
@@ -192,9 +192,4 @@ tx := transaction.New(
 The color will then be equivalent to the transaction ID.
 
 Note that coloring tokens doesn't increase/decrease the supply of tokens by any means. It merely colors the tokens and it is up to applications to interpret their intend.
-
-
-# Miscellaneous APIs
-
-An additional set of APIs is available to retrieve further information about the GoShimmer node's state.
 
