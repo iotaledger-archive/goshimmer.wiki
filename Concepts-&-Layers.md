@@ -4,7 +4,7 @@
 
 ### Message
 
-### Payloads
+### Payload Types
 
 ## Value Layer
 
@@ -12,7 +12,17 @@
 
 ### Transaction
 
+#### UTXO
+
 ### Parallel reality based ledger state
+
+#### UTXO Graph
+
+#### Value Object Graph
+
+#### Branches 
+
+##### Aggregated Branches
 
 ### Consensus/Conflict Resolution
 
