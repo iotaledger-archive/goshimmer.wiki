@@ -2,7 +2,7 @@
 
 GoShimmer ships with a client Go library which communicates with the HTTP API. Please refer to the [godoc.org docs](https://godoc.org/github.com/iotaledger/goshimmer/client) for function/struct documentation.
 
-### Use the API
+# Use the API
 
 Simply `go get` the lib via:
 ```
@@ -23,7 +23,7 @@ goshimAPI := client.NewGoShimmerAPI("http://mynode:8080", http.Client{Timeout: 3
 
 The API issues HTTP calls to the defined GoShimmer node. Non 200 HTTP OK status codes will reflect themselves as `error` in the returned arguments. Meaning that for example calling for attachments with a non existing/available transaction on a node, will return an `error` from the respective function. (There might be exceptions to this rule)
 
-### Communication Layer APIs
+# Communication Layer APIs
 
 The communication layer represents the base Tangle layer where so called `Messages` are gossiped around. A `Message` contains payloads and it is up to upper layers to interpret and derive functionality out of them.
 
@@ -31,7 +31,7 @@ The API provides two functions to interact with this primitive layer:
 * `FindMessageByID(base58EncodedIDs []string) (*webapi_message.Response, error)`
 * `Data(data []byte) (string, error)`
 
-##### Issuing a data message
+#### Issuing a data message
 A data message is simply a `Message` containing some raw data (literally bytes). This type of message has therefore no real functionality other than that it is retrievable via `FindMessageByID`.
 
 Example:
@@ -41,7 +41,7 @@ messageID, err := goshimAPI.Data([]byte("Hello GoShimmer World"))
 
 Note that there is no need to do any additional work, since things like tip-selection and other tasks are done by the node itself.
 
-##### Retrieve messages
+#### Retrieve messages
 
 Of course messages can then be retrieved via `FindMessageByID()`
 ```
@@ -65,7 +65,7 @@ Note that we're getting actual `Message` objects from this call which represent 
 **TODO: Mention PoW**
 
 
-### Value Layer APIs
+# Value Layer APIs
 
 The value layer builds on top of the communication layer. It encapsulates the functionality of token transfers, ledger representation, conflict state and consensus via FPC.
 
@@ -73,7 +73,7 @@ Note that the value layer operates on `Value Objects` which is a payload type wh
 
 The API provides multiple functions to interact with the value layer and retrieve/issue the corresponding objects described above.
 
-##### Retrieve attachments/value objects
+#### Retrieve attachments/value objects
 
 Attachments are `Value Objects` which reflect a vertex in the value layer Tangle. Note that a transaction can live in multiple `Value Objects` but one `Value Object` contains only one transaction.
 
@@ -88,7 +88,7 @@ if err != nil {
 fmt.Println(attachments[0].ParentID0, attachments[0].ParentID1)
 ```
 
-##### Retrieve transactions
+#### Retrieve transactions
 
 A transaction encapsulates the transfer from unspent transaction outputs to new outputs. 
 
@@ -108,7 +108,7 @@ fmt.Println("inputs:", len(tx.Transaction.Inputs))
 fmt.Println("outputs:", len(tx.Transaction.Outputs))
 ```
 
-##### Send transactions
+#### Send transactions
 
 Sending a transaction involves first creating a transaction object defining the UTXOs to consume and the definition of the outputs. In this example, we create a transaction spending the genesis output onto a new address:
 
@@ -147,7 +147,7 @@ fmt.Println(txID)
 
 Note that the node will perform tip-selection and therefore decide the attachment location of the `Value Object` encapsulating the transaction itself.
 
-##### Retrieve UTXOs/balances
+#### Retrieve UTXOs/balances
 
 The balances of an address are made up from the UTXOs residing on that address. A balance is an amount of tokens and their corresponding color. A UTXO may contain multiple balances with different colors.
 
@@ -172,7 +172,7 @@ if output.InclusionState.Confirmed {
 
 Note that normally you should interact with UTXOs through a higher level of abstraction since most use cases evolve around things like getting the total confirmed balance, spendable inputs etc., which can be cumbersome when  operating directly on UTXOs.
 
-##### Coloring tokens
+#### Coloring tokens
 
 As an issuer of a transaction, you're free to color all the tokens of the inputs you spend to a new color of tokens. Note again, that a balance is an amount of tokens and a color. 
 
@@ -192,3 +192,9 @@ tx := transaction.New(
 The color will then be equivalent to the transaction ID.
 
 Note that coloring tokens doesn't increase/decrease the supply of tokens by any means. It merely colors the tokens and it is up to applications to interpret their intend.
+
+
+# Miscellaneous APIs
+
+An additional set of APIs is available to retrieve further information about the GoShimmer node's state.
+
