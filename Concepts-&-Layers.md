@@ -84,13 +84,30 @@ inputs_count<uint32-4bytes>
  (per input)->
      address<33bytes>
      utxo_id<32bytes>
+     
 outputs_count<uint32-4bytes>
  (per output)->
      address<33bytes>
      balances_count<uint32-4bytes>
       (per balance)->
+          value<int64-8bytes>
+          color<32bytes>
           
+payload_length<int32-8bytes>
+payload<payload_length bytes>
+
+(signatures (multiple, occurrences in any order))->
+    (ED25519)->
+        signature_type(1 byte, value = 1)
+        public_key<32bytes>
+        signature<64bytes>
+    (BLS)->
+        signature_type(1byte, value = 2)
+        signature<192bytes>
+signature_block_end<1byte, value 0>
 ```
+
+The payload length inside the transaction can be max 65KBs.
 
 #### UTXO
 
