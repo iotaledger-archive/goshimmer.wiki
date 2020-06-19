@@ -1,4 +1,6 @@
 
+> DISCLAMER: The described concepts and layers describe how things are implemented in GoShimmer. They might not reflect final Coordicide specification or implementations.
+
 # Layers
 
 GoShimmer abstracts node functionalities into different layers. Similar to other architectures, upper layers build on the provided functionality of the layers below them. A layer is merely the concept of creating a clear separation of concerns.
@@ -176,7 +178,7 @@ Note that in this picture branches A and B create conflict set [A,B] while branc
 
 Since transactions are assigned to branches, transactions consuming outputs from transactions which reside in different branches, can create new so called aggregated branches. An aggregated branch is a virtual branch which reflects the change set of mutations of the ledger aggregated out of different branches.
 
-A transaction which would use the outputs generated from branch A and B (which would create an aggregated branch) would be immediately rejected.
+A transaction which would use the outputs generated from branch A and B (which would create an aggregated branch) would be immediately rejected:
 
 ![](https://i.imgur.com/QXXd8zy.png)
 
