@@ -80,6 +80,8 @@ GoShimmer uses unspent transaction outputs (UTXOs) as inputs for transactions. M
 #### Inputs
 As just described, an input is merely a reference to another transaction's output to a given address. GoShimmer currently works on addresses and unlike other cryptocurrencies does not yet have any concept of other unlocking mechanisms.
 
+Addresses are BLAKE2b hashes of the corresponding Ed25519 and BLS public keys.
+
 #### Outputs
 An output encapsulates a destination address and a list of balances. A balance is an amount of tokens (magnitude) and a color.
 
@@ -103,6 +105,8 @@ It contains following properties:
 * Signatures
 
 These properties minus the signatures make up the "essence" bytes of the transactions. Each signature signs the essence data. Therefore, if a transaction contains multiple inputs consuming UTXOs from an address, only one signature for that address needs to be provided.
+
+A transaction is marked as solid when all of its referenced inputs are known.
 
 A transactions’s byte layout is defined as:
 
@@ -134,20 +138,41 @@ payload<payload_length bytes>
         signature<64bytes>
 signature_block_end<1byte, value 0>
 ```
-
+ 
 The payload length inside the transaction can be max 65KBs.
 
 ### Parallel reality based ledger state
 
-#### Conflict detection
+The ledger implementation is based on so called realities, where each reality reflects a specific change set of mutations on the ledger state. Realities emerge when conflicts arise. The so called "master reality" reflects the confirmed ledger state.
+
+Since this concept is rather complex, the reader is aided with pictures. For starters, a legend describing further notation is depicted:
+
+![](https://i.imgur.com/XCMb0MD.png)
+
+![](https://i.imgur.com/eakgaVG.png)
+
+
+#### Branches / Realities
+
+"Branch" and "reality" are synonyms. In GoShimmer, realities are called branches. A branch's ID is defined as a 32 byte long array. The master branch's is a 32 byte array where the first byte has the value 1.
+
+Branches are created everytime a conflict arises and the created branches have the IDs of the transactions which inflict/create the conflict.
+
+##### Conflict detection
+
+As mentioned, transactions use UTXO as inputs. Everytime a transaction consumes a given output, the consumer count on the output is incremented. If the consumer count goes above 1, a conflict arises, since multiple transactions are trying to consume/use the same UTXO (double spend).
+
+Note that in the case that there is yet no finalized/confirmed consumer of the UTXO, the transactions forming the conflict set each spawn their own branch. Likewise, if a transaction is the first consumer of an output, it doesn't create a new branch (may however generate an aggregated branch).
+
+
+
+##### Aggregated Branches
+
+Since transactions are assigned to branches, transactions consuming outputs from transactions which reside in different branches, can create new so called aggregated branches. An aggregated branch is a virtual branch which reflects the change set of mutations of the ledger aggregated out of different branches.
 
 #### UTXO Graph
 
 #### Value Object Graph
-
-#### Branches 
-
-##### Aggregated Branches
 
 ### Consensus/Conflict Resolution
 
