@@ -158,17 +158,34 @@ Since this concept is rather complex, the reader is aided with pictures. For sta
 
 Branches are created everytime a conflict arises and the created branches have the IDs of the transactions which inflict/create the conflict.
 
+Branches are in some sense a performance optimization as they allow to group transactions reflecting the same "reality" of ledger mutations as a group.
+
 ##### Conflict detection
 
 As mentioned, transactions use UTXO as inputs. Everytime a transaction consumes a given output, the consumer count on the output is incremented. If the consumer count goes above 1, a conflict arises, since multiple transactions are trying to consume/use the same UTXO (double spend).
 
 Note that in the case that there is yet no finalized/confirmed consumer of the UTXO, the transactions forming the conflict set each spawn their own branch. Likewise, if a transaction is the first consumer of an output, it doesn't create a new branch (may however generate an aggregated branch).
 
+In this example, from the genesis output, 1 transaction creates two new outputs. One of those outputs is double spend and thus generates branch A and B. Furthermore, the 2nd output from the genesis transaction, is then further spend to a new output and that output again is double spent creating branch C and D. 
 
+![](https://i.imgur.com/reSAeOD.png)
+
+Note that in this picture branches A and B create conflict set [A,B] while branches C and D create conflict set [C, D].
 
 ##### Aggregated Branches
 
 Since transactions are assigned to branches, transactions consuming outputs from transactions which reside in different branches, can create new so called aggregated branches. An aggregated branch is a virtual branch which reflects the change set of mutations of the ledger aggregated out of different branches.
+
+A transaction which would use the outputs generated from branch A and B (which would create an aggregated branch) would be immediately rejected.
+
+![](https://i.imgur.com/QXXd8zy.png)
+
+As seen here, aggregated branches can be created out of branches which are not conflicting with each other:
+
+![](https://i.imgur.com/CGoLsse.png)
+
+Here in this example, branch [AD][BC] would be rejected, since its parents are inherently conflicting with each other.
+
 
 #### UTXO Graph
 
