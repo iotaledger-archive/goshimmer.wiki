@@ -65,6 +65,15 @@ A value object is solid when its past cone is known and the contained transactio
 
 A transaction can occur in multiple value objects. In that case we speak of reattachments.
 
+A value object's byte layout is defined as:
+```
+type<uint32-4bytes>
+length<uint32-4bytes>
+parent_0<32bytes>
+parent_1<32bytes>
+transaction<variable size>
+```
+
 ### Transaction
 
 A transaction defines a transfer from unspent transaction outputs (UTXOs) to new outputs.
@@ -75,7 +84,7 @@ It contains following properties:
 * Payload
 * Signatures
 
-These properties minus the signatures make up the "essence" bytes of the transactions. The signatures sign the essence bytes.
+These properties minus the signatures make up the "essence" bytes of the transactions. Each signature signs the essence data. Therefore, if a transaction contains multiple inputs consuming UTXOs from an address, only one signature for that address needs to be provided.
 
 A transactions’s byte layout is defined as:
 
@@ -103,7 +112,8 @@ payload<payload_length bytes>
         signature<64bytes>
     (BLS)->
         signature_type(1byte, value = 2)
-        signature<192bytes>
+        public_key<128bytes>
+        signature<64bytes>
 signature_block_end<1byte, value 0>
 ```
 
