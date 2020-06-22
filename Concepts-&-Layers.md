@@ -196,3 +196,27 @@ Here in this example, branch [AD][BC] would be rejected, since its parents are i
 ### Consensus/Conflict Resolution
 
 #### FPC & FCoB
+
+We define a conflict as consuming (i.e., spending) more than once an (unspent) output. 
+
+Initially a node likes a transaction v that solidified at time t if in the interval (−∞, t + avgNetworkDelay] there are no spends from the same output (used as input).
+
+If a conflicting transaction solidifies after that, we initially dislike it and add both (initially liked and initially disliked) conflicting transactions to the unresolved conflict set.
+
+If no conflicting transactions solidify in the interval (−∞, t + (2* avgNetworkDelay)] we confirm (definitively like) v.
+
+If v_1,...,v_k are all re-attachments of the same transaction, we either like all or none following the rule above.
+
+Every T seconds a “Fast Probabilistic Consensus” (FPC) voting round is applied to every unresolved conflicting transaction in the Tangle:
+ 
++ each node queries a set of randomly chosen nodes about its unresolved conflicting transactions; 
++ the queried nodes send back their opinions on the requested transactions;
+
+After the FPC is done the values g(v) of several transactions may change and then it stays the same forever. 
+That is, after the vote a transaction is either confirmed (definitely liked) or rejected (definitely disliked) by a node, and this value will never change. Further discussion about monotonicity appears below.
+
+#### Monotonicity
+If u approves v, then g(v) ≥ g(u), that is, if a node likes u then it likes any transaction u approves, and if the node dislikes v then it dislikes any transaction that approve v. 
+
+Another way of saying it is that if we like v then we like all of its past cone, and if we dislike v we dislike all of its future cone.
+The votes of any node will follow the monotonicity rule.
