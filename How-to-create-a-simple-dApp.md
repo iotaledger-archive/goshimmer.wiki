@@ -55,5 +55,70 @@ func init() {
 ```
 
 ## Create web API
+In order to issue a message with our newly created network delay object whenever we want we need to create a web API endpoint. Here we simply create a random `ID` and add the `sentTime` and then issue a message with `issuer.IssuePayload()`. This plugin takes care of all the specifics and employs the `MessageFactory` to, i.a., select tips and sign the message.
+
+```Go
+webapi.Server.POST("networkdelay", broadcastNetworkDelayObject)
+
+func broadcastNetworkDelayObject(c echo.Context) error {
+	// generate random id
+	rand.Seed(time.Now().UnixNano())
+	var id [32]byte
+	if _, err := rand.Read(id[:]); err != nil {
+		return c.JSON(http.StatusInternalServerError, Response{Error: err.Error()})
+	}
+
+	msg, err := issuer.IssuePayload(NewObject(id, time.Now().UnixNano()))
+	if err != nil {
+		return c.JSON(http.StatusBadRequest, Response{Error: err.Error()})
+	}
+	return c.JSON(http.StatusOK, Response{ID: msg.Id().String()})
+}
+```
+
 
 ## Listen for network delay objects
+Every dApp listens for messages from the *communication layer* and when its data type is detected takes appropriate action. For us that means listening for network delay object type and send a message to our remotelogger. 
+
+```Go
+// subscribe to message-layer
+messagelayer.Tangle.Events.MessageSolid.Attach(events.NewClosure(onReceiveMessageFromMessageLayer))
+
+func onReceiveMessageFromMessageLayer(cachedMessage *message.CachedMessage, cachedMessageMetadata *messageTangle.CachedMessageMetadata) {
+	defer cachedMessage.Release()
+	defer cachedMessageMetadata.Release()
+
+	solidMessage := cachedMessage.Unwrap()
+	if solidMessage == nil {
+		log.Debug("failed to unpack solid message from message layer")
+
+		return
+	}
+
+	messagePayload := solidMessage.Payload()
+	if messagePayload.Type() != Type {
+		return
+	}
+
+	// check for node identity -> only answer if it's send from a configured node
+	issuerPubKey := solidMessage.IssuerPublicKey()
+	if issuerPubKey != originPublicKey || issuerPubKey == myPublicKey {
+		return
+	}
+
+	// make sure we really got a message with our type. 
+	// since we are in a distributed setting anyone could send a message with our type id and put other data in it.
+	networkDelayObject, ok := messagePayload.(*Object)
+	if !ok {
+		log.Info("could not cast payload to network delay object")
+
+		return
+	}
+
+	now := time.Now().UnixNano()
+
+	sendToRemoteLog(networkDelayObject, now)
+}
+```
+
+ 
