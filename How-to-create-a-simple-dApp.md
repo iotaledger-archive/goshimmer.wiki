@@ -18,6 +18,41 @@ Within GoShimmer we need 3 components to realize this undertaking. First, we nee
 If a node does not have our dApp installed and activated the message will be simply treated as a raw data message without any particular meaning. In general that means, that in order for a dApp to be useful node owners need to explicitly install it. In our case we simply ship it with GoShimmer :)  
 
 ## Define and register network delay object
+First, we need to decide what data our network delay object should contain and define the byte layout accordingly.
+In our case we need an `ID` to identify a network delay message and the `sent time` of the initiator. 
+Therefore, we can define the byte layout as follows:
+```
+type<uint32-4bytes> // every object has to have this
+length<uint32-4bytes> // every object has to have this
+id<32bytes>
+sentTime<int64-8bytes>
+```
+
+Next, we need to fulfil the `Payload` interface and provide the functionality to read an object from bytes and to write it to bytes. The [`hive.go/marshalutil`](https://github.com/iotaledger/hive.go/tree/master/marshalutil) package can be a great help with that!
+```Go
+type Payload interface {
+	// Type returns the type of the payload.
+	Type() Type
+	// Bytes returns the payload bytes.
+	Bytes() []byte
+	// Unmarshal unmarshals the payload from the given bytes.
+	Unmarshal(bytes []byte) error
+	// String returns a human-friendly representation of the payload.
+	String() string
+}
+```
+
+Finally, we need to register our network delay object type so that it can be properly unmarshalled. 
+```Go
+func init() {
+	payload.RegisterType(Type, func(data []byte) (payload payload.Payload, err error) {
+		payload = &Object{}
+		err = payload.Unmarshal(data)
+
+		return
+	})
+}
+```
 
 ## Create web API
 
