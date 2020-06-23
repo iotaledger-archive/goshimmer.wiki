@@ -36,6 +36,9 @@ The basic object of the value transfer application.
 #### TRANSACTION
 The payload of a value object. It contains the particulars of a transfer of funds.
 
+#### UTXO
+Unspent transaction output.
+
 #### TIP
 A message/value object that has not yet been approved.
 
@@ -56,6 +59,9 @@ Applications that are necessary for the protocol to operate. These include for e
 * The value transfer application
 * The distributed random number generator (DRNG for short)
 * The Fast Probabilistic Consensus (FPC) protocol
+
+#### FAUCET
+A test application issuing funds on request.
 
 #### BLOCKCHAIN BOTTLENECK
 As more transactions are issued, the block rate and size become a bottleneck in the system. It can no longer include all incoming transactions promptly. Attempts to speed up block rates will introduce more orphan blocks (blocks being left behind) and reduce the security of the blockchain.
