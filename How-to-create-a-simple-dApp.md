@@ -1,23 +1,23 @@
 > This guide is meant for developers familiar with the Go programming language.
 
-> **DISCLAIMER:** GoShimmer is a rapidly evolving prototype software. As such, the described steps here will likely change in the future. Specifically, we are envisioning to ease the process of dApp creation and installation for node owners. Furthermore, the current approach is in no way hardened and should be seen as purely experimental. 
+> **DISCLAIMER:** GoShimmer is a rapidly evolving prototype software. As such, the described steps here will likely change in the future. Specifically, we are envisioning to ease the process of dApp creation and installation for node owners. Furthermore, the current approach is in no way hardened and should be seen as purely experimental. Do not write any software for actual production use.
 
-# Network delay dApp
-In this guide we're going to explain how to write a very simple dApp based on an actual dApp we're using in GoShimmer to help us measure the network delay, i.e., how long it takes for every active node in the network to receive a message. Gathering this data will enable us to set realistic parameters for FCOB. 
+# Network Delay dApp
+In this guide we are going to explain how to write a very simple dApp based on an actual dApp we are using in GoShimmer to help us measure the network delay, i.e., how long it takes for every active node in the network to receive a message. Gathering this data will enable us to set realistic parameters for FCoB.
 
 The complete source code of the application can be found [in the repository](https://github.com/iotaledger/goshimmer/tree/develop/dapps/networkdelay). 
 
 ## Overview
 Our network delay dApp should help us to identify the time it takes for every active node to receive and process a message. That can be done in a few simple steps:
 1. A (known) node sends a special message containing a network delay object.
-2. Upon receipt, every other node in the network answers to this message by posting to our remote logger.
+2. Upon receipt, every other node in the network answers to the special message by posting its current time to our remote logger.
 3. For simplicity we gather the information in an [ELK stack](https://www.elastic.co/what-is/elk-stack). This helps us to easily interpret and analyze the data.
 
-Within GoShimmer we need 3 components to realize this undertaking. First, we need to **define and register a network delay object type**. Second, we need a way to **initiate a message** with a network delay object via web API. And lastly, we need to **listen** for network delay objects and take appropriate action.
+Within GoShimmer we need 3 components to realize this undertaking. First, we need to **define and register a network delay object type**. Second, we need a way to **initiate a message** with a network delay object via the web API. And lastly, we need to **listen** for network delay objects and take appropriate action.
 
-If a node does not have our dApp installed and activated the message will be simply treated as a raw data message without any particular meaning. In general that means, that in order for a dApp to be useful node owners need to explicitly install it. In our case we simply ship it with GoShimmer :)  
+If a node does not have our dApp installed and activated, the message will be simply treated as a raw data message without any particular meaning. In general that means that in order for a dApp to be useful, node owners need to explicitly install it. In our case we simply ship it with GoShimmer.
 
-## Define and register network delay object
+## Define & Register The Network Delay Object
 First, we need to decide what data our network delay object should contain and define the byte layout accordingly.
 In our case we need an `ID` to identify a network delay message and the `sent time` of the initiator. 
 Therefore, we can define the byte layout as follows:
@@ -28,7 +28,7 @@ id<32bytes>
 sentTime<int64-8bytes>
 ```
 
-Next, we need to fulfil the `Payload` interface and provide the functionality to read an object from bytes and to write it to bytes. The [`hive.go/marshalutil`](https://github.com/iotaledger/hive.go/tree/master/marshalutil) package can be a great help with that!
+Next, we need to fulfill the `Payload` interface and provide the functionality to read/write an object from/to bytes. The [`hive.go/marshalutil`](https://github.com/iotaledger/hive.go/tree/master/marshalutil) package simplifies this step tremendously.
 ```Go
 type Payload interface {
 	// Type returns the type of the payload.
@@ -54,8 +54,8 @@ func init() {
 }
 ```
 
-## Create web API
-In order to issue a message with our newly created network delay object whenever we want we need to create a web API endpoint. Here we simply create a random `ID` and add the `sentTime` and then issue a message with `issuer.IssuePayload()`. This plugin takes care of all the specifics and employs the `MessageFactory` to, i.a., select tips and sign the message.
+## Create The Web API Endpoints
+In order to issue a message with our newly created network delay object, we need to create a web API endpoint. Here we simply create a random `ID` and the `sentTime` and then issue a message with `issuer.IssuePayload()`. This plugin takes care of all the specifics and employs the `MessageFactory` to, i.a., select tips and sign the message.
 
 ```Go
 webapi.Server.POST("networkdelay", broadcastNetworkDelayObject)
