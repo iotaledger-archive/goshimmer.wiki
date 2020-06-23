@@ -1,4 +1,4 @@
-Contents:
+Contents
 * [Home](https://github.com/iotaledger/goshimmer/wiki)
 * **Client Library**
    * [Interaction with layers](https://github.com/iotaledger/goshimmer/wiki/Client-Lib:-Interaction-with-layers)
