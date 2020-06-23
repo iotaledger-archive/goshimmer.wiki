@@ -18,7 +18,7 @@ An object type which must be parsed by all users. Core object types include:
 * Salt declaration objects
 * Generic data objects
 
-#### Generic Data Object
+#### GENERIC DATA OBJECT
 The most basic object type.
 
 #### PAYLOAD
