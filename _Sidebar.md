@@ -7,4 +7,4 @@ Contents
    * [Writing a dApp](https://github.com/iotaledger/goshimmer/wiki/How-to-create-a-simple-dApp)
  * **Concepts**
    * [Glossary](https://github.com/iotaledger/goshimmer/wiki/Glossary)
-   * [Layers](https://github.com/iotaledger/goshimmer/wiki/Concepts-&-Layers)
+   * [Layers](https://github.com/iotaledger/goshimmer/wiki/Layers)
