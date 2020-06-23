@@ -1,22 +1,40 @@
+#### TANGLE
+An append only data structure where each item references two other items.
+
 #### MESSAGE
-Messages are issued by a node and then gossiped on the network layer. Besides the parents’ hashes, a message contains certain issuing information (issuing node ID, timestamp, etc), a payload that contains the data (see OBJECT), and the signature of the issuing node.
+The object type which is gossiped between neighbors. All gossiped information is included in a message.
 
 #### MESSAGE TANGLE
-The Tangle built with messages on the communication layer.
+The collection of all messages.
 
 #### OBJECT
-The basic unit of data in the IOTA Protocol is called an object. Every object has a type and a size. Rigorously defined in a schema, the type specifies the fields the object contains and how they are arranged. The type also determines how a node parses the object. Core object types include:
+The most basic unit of information of the IOTA Protocol. Each object has a type and size and contains data.
+
+#### CORE OBJECT TYPE
+An object type which must be parsed by all users. Core object types include:
 * Value objects
 * FPC Opinion objects
 * DRNG objects
 * Salt declaration objects
 * Generic data objects
 
+#### Generic Data Object
+The most basic object type.
+
+#### PAYLOAD
+A field in an object which can only be filled by another object.
+
 #### VALUE TANGLE
-The Tangle built with value objects on the value transfer dApp.
+The collection of all value objects.
+
+#### VALUE TRANSFER APPLICATION
+The application which maintains the ledger state.
+
+#### VALUE OBJECT
+The basic object of the value transfer application.
 
 #### TRANSACTION
-The payload of a value object that transfers funds. A transaction is referred to as “solid” if its entire history is known.
+The payload of a value object. It contains the particulars of a transfer of funds.
 
 #### TIP
 A message/value object that has not yet been approved.
