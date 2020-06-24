@@ -5,7 +5,7 @@ Contents
 * Tutorials
    * [Setup a GoShimmer node](https://github.com/iotaledger/goshimmer/wiki/Setting-up-a-GoShimmer-node)
    * [Writing a dApp](https://github.com/iotaledger/goshimmer/wiki/How-to-create-a-simple-dApp)
-   * [Obtain tokens from faucet](https://github.com/iotaledger/goshimmer/wiki/How-to-obtain-tokens-from-the-faucet)
+   * [Obtain tokens from the faucet](https://github.com/iotaledger/goshimmer/wiki/How-to-obtain-tokens-from-the-faucet)
  * Concepts
    * [Glossary](https://github.com/iotaledger/goshimmer/wiki/Glossary)
    * [Layers](https://github.com/iotaledger/goshimmer/wiki/Layers)
