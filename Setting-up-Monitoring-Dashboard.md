@@ -7,26 +7,27 @@ Node operators who wish to have more insights into what is happening within thei
 Depending on how you run your GoShimmer node, there are different ways to set up the **Monitoring Dashboard**.
 ## Docker
 One of the easiest ways to run a node is to use [Docker](https://www.docker.com/). To automatically launch GoShimmer and the Monitoring Dashboard with docker, follow these steps:
-1. [Install docker](https://docs.docker.com/get-docker/). On Linux, make sure you install both the [Docker Engine](https://docs.docker.com/engine/install/) and [Docker Compose](https://docs.docker.com/compose/install/).
+1. [Install docker](https://docs.docker.com/get-docker/). On Linux, make sure you install both the [Docker Engine] 
+   (https://docs.docker.com/engine/install/) and [Docker Compose](https://docs.docker.com/compose/install/).
 2. Clone the GoShimmer repository.
-```bash
-git clone git@github.com:iotaledger/goshimmer.git
-```
+   ```bash
+   $ git clone git@github.com:iotaledger/goshimmer.git
+   ```
 3. Create a `config.json` from the provided `config.default.json`.
-```bash
-cd goshimmer
-cp config.default.json config.json
-```
-Make sure, that following entry is present in `config.json`:
-```json
-  "prometheus": {
-    "bindAddress": "127.0.0.1:9311"
-  },
-```
+   ```bash
+   $ cd goshimmer
+   $ cp config.default.json config.json
+   ```
+   Make sure, that following entry is present in `config.json`:
+   ```json
+     "prometheus": {
+       "bindAddress": "127.0.0.1:9311"
+     },
+   ```
 4. From the root of the repo, start GoShimmer with:
-```bash
-docker-compose up
-```
+   ```bash
+   $ docker-compose up
+   ```
 
 You should be able to reach the Monitoring Dashboard via browser at `localhost:3000`. Default login credentials are:
 * `username` : admin
