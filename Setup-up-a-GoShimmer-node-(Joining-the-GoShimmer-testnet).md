@@ -30,7 +30,7 @@ Lets first upgrade the packages on our system:
 $ apt update && apt dist-upgrade -y
 ```
 
-#### Install Docker
+# Install Docker
 
 Install needed dependencies:
 ```
@@ -103,7 +103,7 @@ $ docker-compose --version
 docker-compose version 1.26.0, build d4451659
 ```
 
-### Define the docker-compose.yml
+## Define the docker-compose.yml
 
 First, lets create a user defined bridged network. Unlike the already existing `bridge` network, the user defined one will have container name DNS resolution for containers within that network. This is useful if later we want to setup additional containers which need to speak with the GoShimmer container.
 
@@ -206,7 +206,7 @@ Note how we are setting up NATs for different ports:
 
 It is important that the ports are correctly mapped so that the node for example actively participates in FPC nodes or also gains inbound neighbors.
 
-### Run the node
+# Run the node
 
 Within the `/opt/goshimmer` folder where the `docker-compose.yml` resides, simply execute:
 ```
@@ -227,7 +227,7 @@ You can follow the log output of the node via:
 $ docker logs -f --since=1m goshimmer
 ```
 
-#### Syncing
+## Syncing
 
 When the node booted up for the first time, it must synchronize its state with the rest of the network. In the log, you should find lines similar to this:
 ```
@@ -246,7 +246,7 @@ After the anchor points became solid, the node monitors itself for desynchroniza
 2020-06-26T16:29:08+02:00	INFO	Sync	sync/plugin.go:113	monitoring for desynchronization
 ```
 
-#### Dashboard
+## Dashboard
 You can now access the dashboard of your GoShimmer node under `http://<your-ip>:8081`. Since the node might still be synchronizing you might see a higher MPS (messages per second).
 
 ![](https://i.imgur.com/8xAvi7X.png)
@@ -255,7 +255,7 @@ After a while, you should also see up to 8 neighbors connected:
 ![](https://i.imgur.com/gAyAXK9.png)
 
 
-#### HTTP API
+## HTTP API
 Your GoShimmer node also exposes an HTTP API. To check whether that works correctly, you can access `http://<your-ip>:8080/info` which should return a JSON response in the form of:
 ```
 {
@@ -307,7 +307,7 @@ Your GoShimmer node also exposes an HTTP API. To check whether that works correc
 }
 ```
 
-### Manage GoShimmer installation
+## Manage GoShimmer installation
 
 ##### Stopping the node
 ```
