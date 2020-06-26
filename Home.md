@@ -13,5 +13,8 @@ GoShimmer is a research and engineering project from the IOTA Foundation seeking
 ### What kind of confirmation time can I expect?
 Since non conflicting transactions aren't even voted up on, they materialize after 2x the average network delay parameter we set. This means that a transaction usually confirms within a time boundary of ~10 seconds.
 
+### How is spamming prevented?
+The Coordicide lays out concepts for spam prevention through the means of rate control and such. However, in the current version, GoShimmer relies on PoW to prevent over saturation of the network. Usually issuing a message will take a couple of seconds on commodity hardware.
+
 ### What happens if I issue a double spend?
 If you have funds and are simultaneously issuing transactions spending those, then with high certainty your transactions are going be rejected by the network. This goes even so far, that your funds will be blocked indefinitely (this might change in the future).  
