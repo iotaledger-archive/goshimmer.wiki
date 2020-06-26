@@ -314,14 +314,14 @@ Your GoShimmer node also exposes an HTTP API. To check whether that works correc
 $ docker-compose stop
 ```
 
-##### Reseting the node
+##### Resetting the node
 ```
 $ docker-compose stop
 $ docker-compose rm -f
 ```
 
 ##### Upgrading the node
-Same as "Reseting the node" then change the image version in the `docker-compose.yml`, delete the content within `db` and then start the node with:
+Same as "Resetting the node" then change the image version in the `docker-compose.yml`, delete the content within `db` and then start the node with:
 ```
 $ docker-compose up -d
 ```
