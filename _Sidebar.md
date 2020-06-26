@@ -1,5 +1,5 @@
 Contents
-* [Home](https://github.com/iotaledger/goshimmer/wiki)
+* [Home / FAQ](https://github.com/iotaledger/goshimmer/wiki)
 * Client Library
    * [Interaction with layers (HTTP API)](https://github.com/iotaledger/goshimmer/wiki/Client-Lib:-Interaction-with-layers)
 * Tutorials
