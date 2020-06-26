@@ -15,7 +15,7 @@ Running a node in the GoShimmer testnet node helps us in the following ways:
 We recommend running GoShimmer on a x86 VPS with following minimum hardware specs:
 * 2 cores / 4 threads
 * 4 GB of memory
-* 50 GB of disk space
+* 40 GB of disk space
 
 A cheap [CX21 Hetzner instance](https://www.hetzner.de/cloud) is thereby sufficient.
 
