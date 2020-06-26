@@ -2,7 +2,7 @@ This page describes how to setup your own GoShimmer node in the Goshimmer testne
 
 > **DISCLAIMER: Note that there will be breaking changes frequently (approx. bi-weekly) where the entire network needs to upgrade. If you don't have time to continously monitor and upgrade your node, then running a GoShimmer node might not be for you.** We want to emphasize that running a GoShimmer node requires proper knowledge in Linux and IT related topics such as networking and so on. It is not meant as a node to be run by people with little experience in the mentioned fields.
 
-Running a node in the GoShimmer testnet helps us in the following ways:
+Running a node in the GoShimmer testnet node helps us in the following ways:
 * It increases the amount of nodes in the network and thus lets it form a more realistic network.
 * Your node will be configured to send debug log messages to a centralized logger from which we can assess and debug research questions and occurring problems.
 * Your node is configured to send metric data to a centralized analysis server where we store information such as resource consumption, traffic, FPC vote context processing and so on. This data helps us further fostering the development of GoShimmer and assessing network behavior.
@@ -206,7 +206,7 @@ Note how we are setting up NATs for different ports:
 
 It is important that the ports are correctly mapped so that the node for example actively participates in FPC nodes or also gains inbound neighbors.
 
-### Run the node
+# Run the node
 
 Within the `/opt/goshimmer` folder where the `docker-compose.yml` resides, simply execute:
 ```
@@ -227,7 +227,7 @@ You can follow the log output of the node via:
 $ docker logs -f --since=1m goshimmer
 ```
 
-#### Syncing
+### Syncing
 
 When the node booted up for the first time, it must synchronize its state with the rest of the network. In the log, you should find lines similar to this:
 ```
@@ -272,27 +272,7 @@ Your GoShimmer node also exposes an HTTP API. To check whether that works correc
     "Dashboard",
     "Database",
     "Gossip",
-    "Graceful Shutdown",
-    "Issuer",
-    "Logger",
-    "MessageLayer",
-    "Metrics",
-    "NetworkDelay",
-    "PoW",
-    "PortCheck",
-    "Profiling",
-    "Prometheus",
-    "RemoteLog",
-    "Spammer",
-    "Sync",
-    "ValueTransfers",
-    "WebAPI",
-    "WebAPI DRNG Endpoint",
-    "WebAPI Value Endpoint",
-    "WebAPI autopeering Endpoint",
-    "WebAPI data Endpoint",
-    "WebAPI faucet Endpoint",
-    "WebAPI healthz Endpoint",
+    ...
     "WebAPI info Endpoint",
     "WebAPI message Endpoint"
   ],
@@ -307,7 +287,7 @@ Your GoShimmer node also exposes an HTTP API. To check whether that works correc
 }
 ```
 
-### Manage GoShimmer installation
+## Manage GoShimmer installation
 
 ##### Stopping the node
 ```
@@ -329,4 +309,9 @@ $ docker-compose up -d
 ##### Following log output
 ```
 $ docker logs -f --since=1m goshimmer
+```
+
+##### Create a log.txt
+```
+$ docker logs goshimmer > log.txt
 ```
