@@ -53,6 +53,8 @@ If you run the [released binaries](https://github.com/iotaledger/goshimmer/relea
    },
    ```
 ### Install and Configure Prometheus
+First, we take a look on how to configure and run Prometheus as a standalone application. Then, we setup a Linux system service that automatically runs Prometheus in the background.
+#### Prometheus as Standalone App
 1. [Download](https://prometheus.io/download/) the latest release of Prometheus for your system.
 2. Unpack the downloaded file:
    ```bash
@@ -76,6 +78,97 @@ If you run the [released binaries](https://github.com/iotaledger/goshimmer/relea
    ```
 5. You can access the prometheus server at [localhost:9090](http://localhost:9090).
 6. (Optional) Prometheus server is running, but observe that [localhost:9090/targets](http://localhost:9090/targets) shows the target being `DOWN`. Run GoShimmer with the configuration from the previous stage, and you will soon see the `goshimmer_local` target being `UP`.
+
+#### Prometheus as a System Service (Linux)
+Note: you have to have root privileges with your user to carry out the following steps.
+1. Create a Prometheus user, directories, and set this user as the owner of those directories.
+   ```
+   $ sudo useradd --no-create-home --shell /bin/false prometheus
+   $ sudo mkdir /etc/prometheus
+   $ sudo mkdir /var/lib/prometheus
+   $ sudo chown prometheus:prometheus /etc/prometheus
+   $ sudo chown prometheus:prometheus /var/lib/prometheus
+   ```
+2. Download Prometheus source, extract and rename.
+   ```
+   $ wget https://github.com/prometheus/prometheus/releases/download/v2.19.1/prometheus-2.19.1.linux-amd64.tar.gz
+   $ tar xvfz prometheus-2.19.1.linux-amd64.tar.gz
+   $ mv prometheus-2.19.1.linux-amd64.tar.gz prometheus-files
+   ```
+3. Copy Prometheus binaries to `/bin` and change their ownership
+   ```
+   $ sudo cp prometheus-files/prometheus /usr/local/bin/
+   $ sudo cp prometheus-files/promtool /usr/local/bin/
+   $ sudo chown prometheus:prometheus /usr/local/bin/prometheus
+   $ sudo chown prometheus:prometheus /usr/local/bin/promtool
+   ```
+4. Copy Prometheus console libraries to `/etc` and change their ownership.
+   ```
+   $ sudo cp -r prometheus-files/consoles /etc/prometheus
+   $ sudo cp -r prometheus-files/console_libraries /etc/prometheus
+   $ sudo chown -R prometheus:prometheus /etc/prometheus/consoles
+   $ sudo chown -R prometheus:prometheus /etc/prometheus/console_libraries
+   ```
+5. Create Prometheus config file, define targets.
+   To create and open up the config file:
+   ```
+   $ sudo nano /etc/prometheus/prometheus.yml
+   ```
+   Put the following content into the file:
+   ```yaml
+   scrape_configs:
+       - job_name: goshimmer_local
+         scrape_interval: 5s
+         static_configs:
+         - targets:
+           # goshimmer prometheus plugin export
+           - 127.0.0.1:9311
+   ```
+   Save and exit the editor.
+6. Change ownership of the config file.
+   ```
+   $ sudo chown prometheus:prometheus /etc/prometheus/prometheus.yml
+   ```
+7. Create a Prometheus service file.
+   ```
+   $ sudo nano /etc/systemd/system/prometheus.service
+   ```
+   Copy the following content into the file:
+   ```yaml
+   [Unit]
+   Description=Prometheus GoShimmer Server
+   Wants=network-online.target
+   After=network-online.target
+   
+   [Service]
+   User=prometheus
+   Group=prometheus
+   Type=simple
+   ExecStart=/usr/local/bin/prometheus \
+       --config.file /etc/prometheus/prometheus.yml \
+       --storage.tsdb.path /var/lib/prometheus/ \
+       --web.console.templates=/etc/prometheus/consoles \
+       --web.console.libraries=/etc/prometheus/console_libraries
+   
+   [Install]
+   WantedBy=multi-user.target
+   ```
+8. Reload `systemd` service to register the prometheus service.
+   ```
+   $ sudo systemctl daemon-reload
+   $ sudo systemctl start prometheus
+   ```
+9. Check if the service is running.
+   ```
+   $ sudo systemctl status prometheus
+   ```
+10. You can access the prometheus server at [localhost:9090](http://localhost:9090).
+11. (Optional) Prometheus server is running, but observe that [localhost:9090/targets](http://localhost:9090/targets) shows the target being `DOWN`. Run GoShimmer with the configuration from the previous stage, and you will soon see the `goshimmer_local` target being `UP`.
+
++1. When you want to stop the service, run:
+   ```
+   $ sudo systemctl stop prometheus
+   ```
 
 Prometheus now collects metrics from your node, but we need to setup Grafana to visualize the collected data.
 
