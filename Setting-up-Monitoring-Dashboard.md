@@ -175,7 +175,7 @@ Prometheus now collects metrics from your node, but we need to setup Grafana to 
 ### Install and configure Grafana
 Head over to [Grafana Documentation](https://grafana.com/docs/grafana/latest/installation/) and install Grafana. For Linux, the OSS Release is recommended.
 
-#### Linux
+#### Grafana as Standalaon App
 Depending on where you install Grafana from, the configuration directories will change. For clarity, we will proceed with the binary install here.
 1. [Download Grafana](https://grafana.com/grafana/download) binary and extract it into a folder.
    For example:
@@ -184,26 +184,26 @@ Depending on where you install Grafana from, the configuration directories will 
    $ tar -zxvf grafana-7.0.4.linux-amd64.tar.gz
    ```
 2. We will need couple files from the GoShimmer repository. Here we suppose, that you have the repository directory `goshimmer` on the same level as the extracted `grafana-7.0.4` directory:
-```
-├── grafana-7.0.4   
-│   ├── bin       
-│   ├── conf         
-│   ├── LICENSE   
-│   ├── NOTICE.md
-│   ├── plugins-bundled
-│   ├── public 
-│   ├── README.md
-│   ├── scripts 
-│   └── VERSIO
-├── goshimmer               
-│   ├── CHANGELOG.md
-│   ├── client             
-│   ├── config.default.json
-    ...
-```
+   ```
+   ├── grafana-7.0.4   
+   │   ├── bin       
+   │   ├── conf         
+   │   ├── LICENSE   
+   │   ├── NOTICE.md
+   │   ├── plugins-bundled
+   │   ├── public 
+   │   ├── README.md
+   │   ├── scripts 
+   │   └── VERSIO
+   ├── goshimmer               
+   │   ├── CHANGELOG.md
+   │   ├── client             
+   │   ├── config.default.json
+       ...
+   ```
    We copy a couple configuration files from the repository into Grafana's directory:
    ```
-   $ cp -R goshimmer/tools/monitoring/grafana/dashboards grafana-7.0.4/conf (TODO: figure out how to mount dashboards dir !!!)
+   $ cp -R goshimmer/tools/monitoring/grafana/dashboards/local_dashboard.json grafana-7.0.4/public/dashboards/
    $ cp goshimmer/tools/monitoring/grafana/provisioning/datasources/datasources.yaml grafana-7.0.4/conf/provisioning/datasources/datasources.yaml
    $ cp goshimmer/tools/monitoring/grafana/provisioning/dashboards/dashboards.yaml grafana-7.0.4/conf/provisioning/dashboards/dashboards.yaml
    ```
@@ -213,7 +213,33 @@ Depending on where you install Grafana from, the configuration directories will 
    $ cd grafana-7.0.4/bin
    $ ./grafana-server
    ```
-4. Open Moitoring Dashboard at [localhost:3000](http://localhost:3000)
+4. Open Moitoring Dashboard at [localhost:3000](http://localhost:3000).
 
+#### Grafana as a System Service (Linux)
+Instead of running the `grafana-server` app each time we can create a service that runs in the background.
+
+When you install Grafana from
+* [APT repository](https://grafana.com/docs/grafana/latest/installation/debian/#install-from-apt-repository) or `.deb` [package](https://grafana.com/docs/grafana/latest/installation/debian/#install-deb-package) (Ubuntu or Debian),
+* [YUM repository](https://grafana.com/docs/grafana/latest/installation/rpm/#install-from-yum-repository) or `.rpm` [package](https://grafana.com/docs/grafana/latest/installation/rpm/#install-with-rpm) (CentOS, Fedora, OpenSuse, RedHat),
+
+then Grafana is configured to run as a system service without any modification. All you need to do is copy config files from the GoShimmer repository:
+1. Copy [datasource yaml config](https://github.com/iotaledger/goshimmer/blob/develop/tools/monitoring/grafana/provisioning/datasources/datasources.yaml) to `/etc/grafana`:
+   (assuming you are at the root of the cloned GoShimmer repository)
+   ```
+   $ sudo cp tools/monitoring/grafana/provisioning/datasources/datasources.yaml /etc/grafana/provisioning/datasources
+   ```
+2. Copy [dashboard yaml config](https://github.com/iotaledger/goshimmer/blob/develop/tools/monitoring/grafana/provisioning/dashboards/dashboards.yaml) to `/etc/grafana`:
+   ```
+   $ sudo cp tools/monitoring/grafana/provisioning/dashboards/dashboards.yaml /etc/grafana/provisioning/dashboards
+   ```
+3. Copy [Goshimmer Local Metrics](https://github.com/iotaledger/goshimmer/blob/develop/tools/monitoring/grafana/dashboards/local_dashboard.json) dashboard to `/var/lib/grafana/`:
+   ```
+   $ sudo cp -R tools/monitoring/grafana/dashboards /var/lib/grafana/
+   ```
+4. Start Grafana.
+   ```
+   $ sudo systemctl start grafana-server
+   ```
+5. Open Moitoring Dashboard at [localhost:3000](http://localhost:3000).
 
 #### Grafana Config with any OS (via GUI)
