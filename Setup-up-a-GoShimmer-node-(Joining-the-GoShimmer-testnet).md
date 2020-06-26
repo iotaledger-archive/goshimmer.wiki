@@ -21,7 +21,7 @@ We recommend running GoShimmer on a x86 VPS with following minimum hardware spec
 
 A cheap [CX21 Hetzner instance](https://www.hetzner.de/cloud) is thereby sufficient.
 
-If you plan on running your GoShimmer node from home, please only do so if you know how to properly configure your NAT, as otherwise your nodes doesn't fully participate in the network.
+If you plan on running your GoShimmer node from home, please only do so if you know how to properly configure NAT on your router, as otherwise your node doesn't fully participate in the network.
 
 # Install
 
