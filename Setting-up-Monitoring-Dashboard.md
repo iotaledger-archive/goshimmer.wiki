@@ -215,6 +215,10 @@ Depending on where you install Grafana from, the configuration directories will 
    ```
 4. Open Moitoring Dashboard at [localhost:3000](http://localhost:3000).
 
+Default login credentials are:
+* `username` : admin
+* `password` : admin
+
 #### Grafana as a System Service (Linux)
 Instead of running the `grafana-server` app each time we can create a service that runs in the background.
 
@@ -243,4 +247,22 @@ then Grafana is configured to run as a system service without any modification. 
    ```
 5. Open Moitoring Dashboard at [localhost:3000](http://localhost:3000).
 
-#### Grafana Config with any OS (via GUI)
+Default login credentials are:
+* `username` : admin
+* `password` : admin
+
+#### Grafana Config via GUI
+If you successfully installed Grafana and would like to set it up using its graphical interface, here are the steps you need to take:
+1. Run Grafana.
+2. Open [localhost:3000](http://localhost:3000) in a browser window.
+   Default login credentials are:
+   * `username` : admin
+   * `password` : admin
+3. On the left side, open **Configuration -> Data Sources**. Click on **Add data source** and select **Prometheus** core plugin.
+4. Fill the following fields:
+   - `URL`: http://localhost:9090
+   - `Scrape interval`: 5s
+5. Click on **Save & Test**. If you have a running Prometheus server, everything should turn green. If the URL can't be reached, try changing the **Access** field to `Browser`.
+6. On the left side panel, click on **Dashboards -> Manage**.
+7. Click on **Import**. Paste the content of [local_dashboard.json](https://github.com/iotaledger/goshimmer/blob/develop/tools/monitoring/grafana/dashboards/local_dashboard.json) in the **Import via panel json**, or download the life and use the **Upload .json file** option.
+8. Now you can open **GoShimmer Local Metrics** dashboard under **Dashboards**. Don't forget to start your node and run Prometheus!
