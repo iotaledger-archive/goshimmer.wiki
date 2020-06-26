@@ -206,7 +206,7 @@ Note how we are setting up NATs for different ports:
 | 8081  | HTTP API       | TCP/HTTP |
 | 6061  | PPROF HTTP API | TCP/HTTP |
 
-It is important that the ports are correctly mapped so that the node for example actively participates in FPC nodes or also gains inbound neighbors.
+It is important that the ports are correctly mapped so that the node for example actively participates in FPC vodes or also gains inbound neighbors.
 
 # Run the node
 
