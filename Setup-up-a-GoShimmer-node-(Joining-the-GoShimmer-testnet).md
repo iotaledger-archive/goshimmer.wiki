@@ -231,15 +231,15 @@ $ docker logs -f --since=1m goshimmer
 
 ### Syncing
 
-When the node booted up for the first time, it must synchronize its state with the rest of the network. In the log, you should find lines similar to this:
+When the node starts for the first time, it must synchronize its state with the rest of the network. In the log, you should find lines similar to the following output:
 ```
 2020-06-26T16:26:05+02:00	INFO	Sync	sync/plugin.go:195	added message 4yJMX2MDap as anchor point (1 of 3 collected)
 2020-06-26T16:26:05+02:00	INFO	Sync	sync/plugin.go:195	added message 5TRCjD7PkB as anchor point (2 of 3 collected)
 2020-06-26T16:26:05+02:00	INFO	Sync	sync/plugin.go:195	added message 5kgZXF9rTS as anchor point (3 of 3 collected)
 ```
-GoShimmer uses anchor points (first seen messages when it boots up) to determine whether it is synchronized. When all 3 anchor point messages become solid (meaning their past history is known), the node sets itself as synchronized.
+GoShimmer uses anchor points (first seen messages after starting the node) to determine whether it is synchronized. When all anchor point messages become solid (meaning their past history is known), the node sets itself as synchronized.
 
-After the anchor points became solid, the node monitors itself for desynchronization:
+After the anchor points become solid, the node monitors itself for desynchronization:
 ```
 2020-06-26T16:29:08+02:00	INFO	Sync	sync/plugin.go:205	anchor message 5kgZXF9rTS has become solid
 2020-06-26T16:29:08+02:00	INFO	Sync	sync/plugin.go:205	anchor message 5TRCjD7PkB has become solid
@@ -249,16 +249,16 @@ After the anchor points became solid, the node monitors itself for desynchroniza
 ```
 
 #### Dashboard
-You can now access the dashboard of your GoShimmer node under `http://<your-ip>:8081`. Since the node might still be synchronizing you might see a higher MPS (messages per second).
+The dashboard of your GoShimmer node should be accessible via `http://<your-ip>:8081`. If your node is still synchronizing, you might see a higher inflow of MPS.
 
 ![](https://i.imgur.com/8xAvi7X.png)
 
-After a while, you should also see up to 8 neighbors connected:
+After a while, your node's dashboard should also display up to 8 neighbors:
 ![](https://i.imgur.com/gAyAXK9.png)
 
 
 #### HTTP API
-Your GoShimmer node also exposes an HTTP API. To check whether that works correctly, you can access `http://<your-ip>:8080/info` which should return a JSON response in the form of:
+GoShimmer also exposes an HTTP API. To check whether that works correctly, you can access it via `http://<your-ip>:8080/info` which should return a JSON response in the form of:
 ```
 {
   "version": "v0.2.0",
