@@ -22,3 +22,311 @@ A cheap [CX21 Hetzner instance](https://www.hetzner.de/cloud) is thereby suffici
 If you plan on running your GoShimmer node from home, please only do so if you know how to properly configure your NAT, as otherwise your nodes doesn't fully participate in the network.
 
 # Install
+
+> In the following sections we are going to use a CX21 Hetzner instance with Ubuntu 20.04
+
+Lets first upgrade the packages on our system:
+```
+$ apt update && apt dist-upgrade -y
+```
+
+#### Install Docker
+
+Install needed dependencies:
+```
+$ sudo apt-get install \
+>     apt-transport-https \
+>     ca-certificates \
+>     curl \
+>     gnupg-agent \
+>     software-properties-common
+```
+
+Add Docker’s official GPG key:
+```
+$ curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
+```
+
+Verify that the GPG key matches:
+```
+$ apt-key fingerprint 0EBFCD88
+pub   rsa4096 2017-02-22 [SCEA]
+      9DC8 5822 9FC7 DD38 854A  E2D8 8D81 803C 0EBF CD88
+uid           [ unknown] Docker Release (CE deb) <docker@docker.com>
+sub   rsa4096 2017-02-22 [S]
+
+```
+
+Add the actual repository:
+```
+$ add-apt-repository \
+>    "deb [arch=amd64] https://download.docker.com/linux/ubuntu \
+>    $(lsb_release -cs) \
+>    stable"
+```
+
+Update the package index and finally install docker:
+```
+$ apt update
+Hit:1 http://mirror.hetzner.de/ubuntu/packages focal InRelease
+Hit:2 http://mirror.hetzner.de/ubuntu/packages focal-updates InRelease   
+...
+Reading package lists... Done
+Building dependency tree       
+Reading state information... Done
+All packages are up to date.
+root@ubuntu-4gb-hel1-1:~# apt-get install docker-ce docker-ce-cli containerd.io
+```
+
+Check whether docker is running by executing `docker ps`:
+```
+$ docker ps
+CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS              PORTS               NAMES
+```
+
+### Install Docker Compose
+Docker compose gives us the ability to define our services with `docker-compose.yml` files instead of having to define all container parameters directly on the CLI.
+
+Download docker compose:
+```
+$ curl -L "https://github.com/docker/compose/releases/download/1.26.0/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
+```
+
+Make it executable:
+```
+$ chmod +x /usr/local/bin/docker-compose
+```
+
+Check that docker compose works:
+```
+$ docker-compose --version
+docker-compose version 1.26.0, build d4451659
+```
+
+### Define the docker-compose.yml
+
+First, lets create a user defined bridged network. Unlike the already existing `bridge` network, the user defined one will have container name DNS resolution for containers within that network. This is useful if later we want to setup additional containers which need to speak with the GoShimmer container.
+
+```
+$ docker network create --driver=bridge shimmer
+c726034d295c3df66803b92c71ca517a0cf0e3c65c1c6d84ee5fa34ae76cbcd4
+```
+
+Lets create a folder holding our `docker-compose.yml`:
+```
+$ mkdir /opt/goshimmer
+```
+
+Download the snapshot file:
+```
+$ cd /opt/goshimmer
+$ wget <TODO: add link here>
+```
+
+Lets create a folder holding our database:
+```
+$ cd /opt/goshimmer
+$ mkdir db
+$ chmod 0777 db
+```
+
+Finally, lets create our `docker-compose.yml`:
+```
+$ nano docker-compose.yml
+```
+
+and add following content:
+```
+version: '3.3'
+
+networks:
+  outside:
+    external:
+      name: shimmer
+
+services:
+  goshimmer:
+    image: iotaledger/goshimmer:0.2.0
+    container_name: goshimmer
+    hostname: goshimmer
+    volumes:
+      - "./db:/db"
+      # snapshot file
+      - "./7R1itJx5hVuo9w9hjg5cwKFmek4HMSoBDgJZN8hKGxih.bin:/tmp/7R1itJx5hVuo9w9hjg5cwKFmek4HMSoBDgJZN8hKGxih.bin"      
+      - "/etc/localtime:/etc/localtime:ro"
+    ports:
+      # Autopeering 
+      - "0.0.0.0:14626:14626/udp"
+      # Gossip
+      - "0.0.0.0:14666:14666/tcp"
+      # FPC
+      - "0.0.0.0:10895:10895/tcp"
+      # HTTP API
+      - "0.0.0.0:8080:8080/tcp"
+      # Dashboard
+      - "0.0.0.0:8081:8081/tcp"
+      # pprof profiling
+      - "0.0.0.0:6061:6061/tcp"
+    environment:
+      - DATABASE_DIRECTORY=/db
+      - ANALYSIS_CLIENT_SERVERADDRESS=<ANALYSIS SERVER>
+      - AUTOPEERING_ENTRYNODES=<ADD ENTRY NODE SERVER>
+      - AUTOPEERING_PORT=14626
+      - DASHBOARD_BINDADDRESS=0.0.0.0:8081
+      - GOSSIP_PORT=14666
+      - WEBAPI_BINDADDRESS=0.0.0.0:8080
+      - PROFILING_BINDADDRESS=0.0.0.0:6061
+      - NETWORKDELAY_ORIGINPUBLICKEY=9DB3j9cWYSuEEtkvanrzqkzCQMdH1FGv3TawJdVbDxkd
+      - FPC_BINDADDRESS=0.0.0.0:10895
+      - PROMETHEUS_BINDADDRESS=0.0.0.0:9311
+      - VALUELAYER_SNAPSHOT_FILE=/tmp/7R1itJx5hVuo9w9hjg5cwKFmek4HMSoBDgJZN8hKGxih.bin
+    entrypoint: /run/goshimmer
+    command: >
+      --skip-config=true
+      --node.disablePlugins=
+      --node.enablePlugins=remotelog,networkdelay,spammer,prometheus
+      --logger.level=info
+      --logger.disableEvents=false
+      --logger.remotelog.serverAddress=<REPLACE WITH REMOTE LOG SERVER>
+    networks:
+      - outside
+```
+
+Note how we are setting up NATs for different ports:
+
+
+| Port  | Functionality  | Protocol |
+| ----- | -------------- | -------- |
+| 14626 | Autopeering    | UDP      |
+| 14666 | Gossip         | TCP      |
+| 10895 | FPC            | TCP/HTTP |
+| 8080  | Dashboard      | TCP/HTTP |
+| 8081  | HTTP API       | TCP/HTTP |
+| 6061  | PPROF HTTP API | TCP/HTTP |
+
+It is important that the ports are correctly mapped so that the node for example actively participates in FPC nodes or also gains inbound neighbors.
+
+### Run the node
+
+Within the `/opt/goshimmer` folder where the `docker-compose.yml` resides, simply execute:
+```
+$ docker-compose up -d
+Pulling goshimmer (iotaledger/goshimmer:0.2.0)...
+...
+```
+to start the GoShimmer node.
+
+You should see your container running now:
+```
+CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS                                                                                                                                    NAMES
+687f52b78cb5        iotaledger/goshimmer:0.2.0       "/run/goshimmer --sk…"   19 seconds ago      Up 17 seconds       0.0.0.0:6061->6061/tcp, 0.0.0.0:8080-8081->8080-8081/tcp, 0.0.0.0:10895->10895/tcp, 0.0.0.0:14666->14666/tcp, 0.0.0.0:14626->14626/udp   goshimmer
+```
+
+You can follow the log output of the node via:
+```
+$ docker logs -f --since=1m goshimmer
+```
+
+#### Syncing
+
+When the node booted up for the first time, it must synchronize its state with the rest of the network. In the log, you should find lines similar to this:
+```
+2020-06-26T16:26:05+02:00	INFO	Sync	sync/plugin.go:195	added message 4yJMX2MDap as anchor point (1 of 3 collected)
+2020-06-26T16:26:05+02:00	INFO	Sync	sync/plugin.go:195	added message 5TRCjD7PkB as anchor point (2 of 3 collected)
+2020-06-26T16:26:05+02:00	INFO	Sync	sync/plugin.go:195	added message 5kgZXF9rTS as anchor point (3 of 3 collected)
+```
+GoShimmer uses anchor points (first seen messages when it boots up) to determine whether it is synchronized. When all 3 anchor point messages become solid (meaning their past history is known), the node sets itself as synchronized.
+
+After the anchor points became solid, the node monitors itself for desynchronization:
+```
+2020-06-26T16:29:08+02:00	INFO	Sync	sync/plugin.go:205	anchor message 5kgZXF9rTS has become solid
+2020-06-26T16:29:08+02:00	INFO	Sync	sync/plugin.go:205	anchor message 5TRCjD7PkB has become solid
+2020-06-26T16:29:08+02:00	INFO	Sync	sync/plugin.go:205	anchor message 4yJMX2MDap has become solid
+2020-06-26T16:29:08+02:00	INFO	Sync	sync/plugin.go:237	all anchor messages have become solid, marking node as synced
+2020-06-26T16:29:08+02:00	INFO	Sync	sync/plugin.go:113	monitoring for desynchronization
+```
+
+#### Dashboard
+You can now access the dashboard of your GoShimmer node under `http://<your-ip>:8081`. Since the node might still be synchronizing you might see a higher MPS (messages per second).
+
+![](https://i.imgur.com/8xAvi7X.png)
+
+After a while, you should also see up to 8 neighbors connected:
+![](https://i.imgur.com/gAyAXK9.png)
+
+
+#### HTTP API
+Your GoShimmer node also exposes an HTTP API. To check whether that works correctly, you can access `http://<your-ip>:8080/info` which should return a JSON response in the form of:
+```
+{
+  "version": "v0.2.0",
+  "synced": true,
+  "identityID": "69RxiehGQ2c",
+  "publicKey": "52Gzw9bo7k2dARFi4yxtt3B8xMht5UeFQX7pWdLFnxV5",
+  "enabledPlugins": [
+    "Analysis-Client",
+    "Autopeering",
+    "CLI",
+    "Config",
+    "DRNG",
+    "Dashboard",
+    "Database",
+    "Gossip",
+    "Graceful Shutdown",
+    "Issuer",
+    "Logger",
+    "MessageLayer",
+    "Metrics",
+    "NetworkDelay",
+    "PoW",
+    "PortCheck",
+    "Profiling",
+    "Prometheus",
+    "RemoteLog",
+    "Spammer",
+    "Sync",
+    "ValueTransfers",
+    "WebAPI",
+    "WebAPI DRNG Endpoint",
+    "WebAPI Value Endpoint",
+    "WebAPI autopeering Endpoint",
+    "WebAPI data Endpoint",
+    "WebAPI faucet Endpoint",
+    "WebAPI healthz Endpoint",
+    "WebAPI info Endpoint",
+    "WebAPI message Endpoint"
+  ],
+  "disabledPlugins": [
+    "Analysis-Dashboard",
+    "Analysis-Server",
+    "Banner",
+    "Bootstrap",
+    "Faucet",
+    "WebAPI Auth"
+  ]
+}
+```
+
+### Manage GoShimmer installation
+
+##### Stopping the node
+```
+$ docker-compose stop
+```
+
+##### Reseting the node
+```
+$ docker-compose stop
+$ docker-compose rm -f
+```
+
+##### Upgrading the node
+Same as "Reseting the node" then change the image version in the `docker-compose.yml`, delete the content within `db` and then start the node with:
+```
+$ docker-compose up -d
+```
+
+##### Following log output
+```
+$ docker logs -f --since=1m goshimmer
+```
