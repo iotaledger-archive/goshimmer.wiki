@@ -12,7 +12,7 @@ Running a node in the GoShimmer testnet helps us in the following ways:
 
 # Hardware Requirements
 
-> **Note that we do not provide a Docker image or binaries for ARM based systems such as Raspberry Pis.**
+> Note that we do not provide a Docker image or binaries for ARM based systems such as Raspberry Pis.
 
 We recommend running GoShimmer on a x86 VPS with following minimum hardware specs:
 * 2 cores / 4 threads
