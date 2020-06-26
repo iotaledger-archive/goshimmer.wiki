@@ -8,6 +8,8 @@ Running a node in the GoShimmer testnet helps us in the following ways:
 * Your node is configured to send metric data to a centralized analysis server where we store information such as resource consumption, traffic, FPC vote context processing and so on. This data helps us further fostering the development of GoShimmer and assessing network behavior.
 * If you expose your HTTP API port, you provide an entrypoint for other people to interact with the network.
 
+> Note that any metric data is anonymous.
+
 # Hardware Requirements
 
 > **Note that we do not provide a Docker image or binaries for ARM based systems such as Raspberry Pis.**
