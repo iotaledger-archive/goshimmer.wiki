@@ -236,8 +236,9 @@ then Grafana is configured to run as a system service without any modification. 
    ```
    $ sudo cp -R tools/monitoring/grafana/dashboards /var/lib/grafana/
    ```
-4. Start Grafana.
+4. Reload daemon and start Grafana.
    ```
+   $ sudo systemctl daemon-reload
    $ sudo systemctl start grafana-server
    ```
 5. Open Moitoring Dashboard at [localhost:3000](http://localhost:3000).
