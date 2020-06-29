@@ -332,7 +332,8 @@ Append the following to the previously described `docker-compose.yml` file:
     command:
       - --config.file=/etc/prometheus/prometheus.yml
     volumes:
-      - prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./prometheus/data:/prometheus:rw
     depends_on:
       - goshimmer
     networks:
@@ -354,11 +355,15 @@ Append the following to the previously described `docker-compose.yml` file:
     networks:
       - outside
 ```
-## Create Prometheus config file.
-Create a `prometheus.yml` file in `/opt/goshimmer`:
+## Create Prometheus config.
+1. Create a `prometheus/data` directory in `/opt/goshimmer`:
 ```
 $ cd /opt/goshimmer
-$ nano prometheus.yml
+$ mkdir -p prometheus/data
+```
+2. Create a `prometheus.yml` in `prometheus` directory:
+```
+$ nano prometheus/prometheus.yml
 ```
 The content of the file should be:
 ```yaml
@@ -368,6 +373,10 @@ scrape_configs:
       static_configs:
       - targets:
         - goshimmer:9311
+```
+3. Add permissions to `promtheus` config directory:
+```
+$ chmod -R 777 prometheus
 ```
 ## Create Grafana configs.
 1. Create necessary config dirs in `/opt/goshimmer/`.
@@ -423,14 +432,14 @@ providers:
     options:
       path: /var/lib/grafana/dashboards
 ```
-5. Add predefined Goshimmer Local Metrics Dashboard.
+4. Add predefined Goshimmer Local Metrics Dashboard.
 
 Head over to the GoShimmer repository and download [local_dashboard.json]().
 ```
 $ wget <link to local dashboard>
 $ cp local_dashboard.json grafana/dashboards
 ```
-6. Add permissions to Grafana config folder
+5. Add permissions to Grafana config folder
 ```
 $ chmod -R 777 grafana
 ```
