@@ -4,9 +4,9 @@ This page describes how to setup your own GoShimmer node in the Goshimmer testne
 | -------------------------------------------------------------------------------------- |
 | [Disclaimer / ](#disclaimer)                                                           |
 | [Why should I run a node?](#why--should-i-run-a-node)                                  |
-| [Installation](#installation)                                                          |
-| [Running GoShimmer](#running-goshimmer)                                                 |
-| [Manage GoShimmer](#manage-goshimmer)                                                 |
+| [Installing GoShimmer with Docker](#installing-goshimmer-with-docker)                                                          |
+| [Running the GoShimmer node](#running-the-goshimmer-node)                                                 |
+| [Managing the GoShimmer node lifecycle](#manage-the-goshimmer-node)                                                 |
 | [Setup the monitoring dashboard (Grafana and Prometheus)](#setup-monitoring-dashboard) |
 
 # Disclaimer
@@ -27,7 +27,7 @@ Running a node in the GoShimmer testnet helps us in the following ways:
 
 > Note that any metric data is anonymous.
 
-# Installation
+# Installing GoShimmer with Docker
 
 #### Hardware Requirements
 
@@ -220,7 +220,7 @@ It is important that the ports are correctly mapped so that the node for example
 
 > If the UDP NAT mapping is not configured correctly, GoShimmer will terminate with an error message stating to check the NAT configuration
 
-# Running GoShimmer
+# Running the GoShimmer node
 
 Within the `/opt/goshimmer` folder where the `docker-compose.yml` resides, simply execute:
 ```
@@ -303,7 +303,7 @@ GoShimmer also exposes an HTTP API. To check whether that works correctly, you c
 }
 ```
 
-# Manage GoShimmer
+# Managing the GoShimmer node lifecycle
 
 ##### Stopping the node
 ```
@@ -332,7 +332,7 @@ $ docker logs -f --since=1m goshimmer
 $ docker logs goshimmer > log.txt
 ```
 
-# Setup Monitoring Dashboard
+# Setup the monitoring dashboard (Grafana and Prometheus)
 
 #### Add Prometheus and Grafana Containers to `docker-compose.yml`
 Append the following to the previously described `docker-compose.yml` file:
