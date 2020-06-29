@@ -36,12 +36,12 @@ $ apt update && apt dist-upgrade -y
 
 Install needed dependencies:
 ```
-$ sudo apt-get install \
->     apt-transport-https \
->     ca-certificates \
->     curl \
->     gnupg-agent \
->     software-properties-common
+$ apt-get install \
+     apt-transport-https \
+     ca-certificates \
+     curl \
+     gnupg-agent \
+     software-properties-common
 ```
 
 Add Docker’s official GPG key:
