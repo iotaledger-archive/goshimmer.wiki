@@ -7,6 +7,7 @@ Contents
    * [Setup monitoring dashboard](https://github.com/iotaledger/goshimmer/wiki/Setting-up-Monitoring-Dashboard)
    * [Writing a dApp](https://github.com/iotaledger/goshimmer/wiki/How-to-create-a-simple-dApp)
    * [Obtain tokens from the faucet](https://github.com/iotaledger/goshimmer/wiki/How-to-obtain-tokens-from-the-faucet)
+   * [Use the wallet library](https://github.com/iotaledger/goshimmer/wiki/Use-the-wallet-library)
  * Concepts
    * [Glossary](https://github.com/iotaledger/goshimmer/wiki/Glossary)
    * [Layers](https://github.com/iotaledger/goshimmer/wiki/Layers)
