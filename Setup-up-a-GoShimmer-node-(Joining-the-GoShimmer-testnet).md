@@ -4,7 +4,7 @@ This page describes how to setup your own GoShimmer node in the Goshimmer testne
 
 | Contents                                                                        |
 |:------------------------------------------------------------------------------- |
-| [Why should I run a node?](#why--should-i-run-a-node)                           |
+| [Why should I run a node?](#why--should-i-run-a-node-?)                           |
 | [Installing GoShimmer with Docker](#installing-goshimmer-with-docker)           |
 | [Running the GoShimmer node](#running-the-goshimmer-node)                       |
 | [Managing the GoShimmer node lifecycle](#managing-the-goshimmer-node-lifecycle) |
