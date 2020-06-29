@@ -25,7 +25,7 @@ If you plan on running your GoShimmer node from home, please only do so if you k
 
 # Install
 
-> In the following sections we are going to use a CX21 Hetzner instance with Ubuntu 20.04
+> In the following sections we are going to use a CX21 Hetzner instance with Ubuntu 20.04 while being logged in as root
 
 Lets first upgrade the packages on our system:
 ```
@@ -46,7 +46,7 @@ $ apt-get install \
 
 Add Docker’s official GPG key:
 ```
-$ curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
+$ curl -fsSL https://download.docker.com/linux/ubuntu/gpg | apt-key add -
 ```
 
 Verify that the GPG key matches:
@@ -61,7 +61,7 @@ sub   rsa4096 2017-02-22 [S]
 
 Add the actual repository:
 ```
-$ sudo add-apt-repository \
+$ add-apt-repository \
    "deb [arch=amd64] https://download.docker.com/linux/ubuntu \
    $(lsb_release -cs) \
    stable"
