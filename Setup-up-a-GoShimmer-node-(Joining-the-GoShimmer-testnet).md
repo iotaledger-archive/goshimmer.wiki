@@ -332,7 +332,7 @@ Append the following to the previously described `docker-compose.yml` file:
     command:
       - --config.file=/etc/prometheus/prometheus.yml
     volumes:
-      - .prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus.yml:/etc/prometheus/prometheus.yml:ro
     depends_on:
       - goshimmer
     networks:
