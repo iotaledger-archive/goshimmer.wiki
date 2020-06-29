@@ -61,10 +61,10 @@ sub   rsa4096 2017-02-22 [S]
 
 Add the actual repository:
 ```
-$ add-apt-repository \
->    "deb [arch=amd64] https://download.docker.com/linux/ubuntu \
->    $(lsb_release -cs) \
->    stable"
+$ sudo add-apt-repository \
+   "deb [arch=amd64] https://download.docker.com/linux/ubuntu \
+   $(lsb_release -cs) \
+   stable"
 ```
 
 Update the package index and finally install docker:
