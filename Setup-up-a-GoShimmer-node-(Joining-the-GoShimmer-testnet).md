@@ -8,7 +8,7 @@ This page describes how to setup your own GoShimmer node in the Goshimmer testne
 | [Installing GoShimmer with Docker](#installing-goshimmer-with-docker)                                                          |
 | [Running the GoShimmer node](#running-the-goshimmer-node)                                                 |
 | [Managing the GoShimmer node lifecycle](#managing-the-goshimmer-node-lifecycle)                                                 |
-| [Setup the monitoring dashboard (Grafana and Prometheus)](#setup-monitoring-dashboard) |
+| [Setup the Grafana dashboard](#setup-the-grafana-dashboard) |
 
 # Why should I run a node?
 
