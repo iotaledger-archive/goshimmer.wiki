@@ -317,3 +317,135 @@ $ docker logs -f --since=1m goshimmer
 ```
 $ docker logs goshimmer > log.txt
 ```
+
+# Setup Monitoring Dashboard
+
+## Add Prometheus and Grafana Containers to `docker-compose.yml`.
+Append the following to the previously described `docker-compose.yml` file:
+```yaml
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus
+    restart: unless-stopped
+    ports:
+      - "9090:9090/tcp"
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+    volumes:
+      - .prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    depends_on:
+      - goshimmer
+    networks:
+      - outside
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    restart: unless-stopped
+    environment:
+      # path to provisioning definitions can only be defined as
+      # environment variables for grafana within docker
+      - GF_PATHS_PROVISIONING=/var/lib/grafana/provisioning
+    ports:
+      - "3000:3000/tcp"
+    user: "472"
+    volumes:
+      - ./grafana:/var/lib/grafana:rw
+    networks:
+      - outside
+```
+## Create Prometheus config file.
+Create a `prometheus.yml` file in `/opt/goshimmer`:
+```
+$ cd /opt/goshimmer
+$ nano prometheus.yml
+```
+The content of the file should be:
+```yaml
+scrape_configs:
+    - job_name: goshimmer_local
+      scrape_interval: 5s
+      static_configs:
+      - targets:
+        - goshimmer:9311
+```
+## Create Grafana configs.
+1. Create necessary config dirs in `/opt/goshimmer/`.
+```
+$ mkdir -p grafana/provisioning/datasources grafana/provisioning/dashboards grafana/provisioning/notifiers
+$ mkdir -p grafana/dashboards
+```
+2. Create a datasource configuration file in `grafana/provisioning/datasources`:
+```
+$ nano grafana/provisioning/datasources/datasources.yaml
+```
+With the following content:
+```yaml
+apiVersion: 1
+
+datasources:
+  - name: Prometheus
+    type: prometheus
+    # <string, required> access mode. proxy or direct (Server or Browser in the UI). Required
+    access: direct
+    orgId: 1
+    url: http://prometheus:9090
+    jsonData:
+      graphiteVersion: '1.1'
+      tlsAuth: true
+      tlsAuthWithCACert: true
+      timeInterval: '1s'
+    # <string> json object of data that will be encrypted.
+    secureJsonData:
+      tlsCACert: '...'
+      tlsClientCert: '...'
+      tlsClientKey: '...'
+      # <string> database password, if used
+      password:
+      # <string> basic auth password
+      basicAuthPassword:
+    version: 1
+    # <bool> allow users to edit datasources from the UI.
+    editable: true
+```
+3. Create a dashboard configuration file in `grafana/provisioning/dashboards`:
+```
+$ nano grafana/provisioning/dashboards/dashboards.yaml
+```
+With the following content:
+```yaml
+apiVersion: 1
+
+providers:
+  - name: 'Goshimmer Local Metrics'
+    orgId: 1
+    folder: ''
+    type: file
+    disableDeletion: false
+    editable: true
+    updateIntervalSeconds: 10
+    allowUiUpdates: true
+    options:
+      path: /var/lib/grafana/dashboards
+```
+5. Add predefined Goshimmer Local Metrics Dashboard.
+
+Head over to the GoShimmer repository and download [local_dashboard.json]().
+```
+$ wget <link to local dashboard>
+$ cp local_dashboard.json grafana/dashboards
+```
+6. Add permissions to Grafana config folder
+```
+$ chmod -R 777 grafana
+```
+## Run GoShimmer with Prometheus and Grafana:
+```
+$ docker-compose up
+```
+
+The **Monitoring Dashboard** should be accessible at `http://<your-ip>:3000`.
+
+Default login credentials are:
+* `username`: admin
+* `password`: admin
