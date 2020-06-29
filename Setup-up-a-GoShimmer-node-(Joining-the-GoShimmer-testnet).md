@@ -325,7 +325,7 @@ $ docker logs -f --since=1m goshimmer
 $ docker logs goshimmer > log.txt
 ```
 
-# Setup the monitoring dashboard (Grafana and Prometheus)
+# Setup the Grafana dashboard
 
 #### Add Prometheus and Grafana Containers to `docker-compose.yml`
 Append the following to the previously described `docker-compose.yml` file:
