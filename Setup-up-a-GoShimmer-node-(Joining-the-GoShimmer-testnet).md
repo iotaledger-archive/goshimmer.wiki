@@ -185,7 +185,6 @@ services:
       - NETWORKDELAY_ORIGINPUBLICKEY=9DB3j9cWYSuEEtkvanrzqkzCQMdH1FGv3TawJdVbDxkd
       - FPC_BINDADDRESS=0.0.0.0:10895
       - PROMETHEUS_BINDADDRESS=0.0.0.0:9311
-    entrypoint: /run/goshimmer
     command: >
       --skip-config=true
       --node.disablePlugins=
