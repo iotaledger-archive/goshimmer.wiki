@@ -387,19 +387,14 @@ datasources:
   - name: Prometheus
     type: prometheus
     # <string, required> access mode. proxy or direct (Server or Browser in the UI). Required
-    access: direct
+    access: proxy
     orgId: 1
     url: http://prometheus:9090
     jsonData:
       graphiteVersion: '1.1'
-      tlsAuth: true
-      tlsAuthWithCACert: true
       timeInterval: '1s'
     # <string> json object of data that will be encrypted.
     secureJsonData:
-      tlsCACert: '...'
-      tlsClientCert: '...'
-      tlsClientKey: '...'
       # <string> database password, if used
       password:
       # <string> basic auth password
