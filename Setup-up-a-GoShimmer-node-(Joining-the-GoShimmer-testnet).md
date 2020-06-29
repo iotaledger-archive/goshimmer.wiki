@@ -320,7 +320,7 @@ $ docker logs goshimmer > log.txt
 
 # Setup Monitoring Dashboard
 
-## Add Prometheus and Grafana Containers to `docker-compose.yml`.
+## Add Prometheus and Grafana Containers to `docker-compose.yml`
 Append the following to the previously described `docker-compose.yml` file:
 ```yaml
   prometheus:
@@ -355,7 +355,7 @@ Append the following to the previously described `docker-compose.yml` file:
     networks:
       - outside
 ```
-## Create Prometheus config.
+## Create Prometheus config
 1. Create a `prometheus/data` directory in `/opt/goshimmer`:
 ```
 $ cd /opt/goshimmer
@@ -374,11 +374,11 @@ scrape_configs:
       - targets:
         - goshimmer:9311
 ```
-3. Add permissions to `promtheus` config directory:
+3. Add permissions to `prometheus` config directory:
 ```
 $ chmod -R 777 prometheus
 ```
-## Create Grafana configs.
+## Create Grafana configs
 1. Create necessary config dirs in `/opt/goshimmer/`.
 ```
 $ mkdir -p grafana/provisioning/datasources grafana/provisioning/dashboards grafana/provisioning/notifiers
@@ -445,7 +445,7 @@ $ chmod -R 777 grafana
 ```
 ## Run GoShimmer with Prometheus and Grafana:
 ```
-$ docker-compose up
+$ docker-compose up -d
 ```
 
 The **Monitoring Dashboard** should be accessible at `http://<your-ip>:3000`.
