@@ -4,7 +4,6 @@ This page describes how to setup your own GoShimmer node in the Goshimmer testne
 | --------------------------------------------------------- |
 | [Disclaimer](#disclaimer)                                 |
 | [Why run a node?](#why-run-a-node)                        |
-| [Hardware Requirements](#hardware-requirements)           |
 | [Installation](#installation)                             |
 | [Running the node](#running-the-node)                     |
 | [Setup Monitoring Dashboard](#setup-monitoring-dashboard) |
