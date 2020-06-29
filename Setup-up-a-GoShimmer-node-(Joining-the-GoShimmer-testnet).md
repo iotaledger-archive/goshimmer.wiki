@@ -1,11 +1,12 @@
 This page describes how to setup your own GoShimmer node in the Goshimmer testnet with Docker.
 
-| Contents                                                  |
-| --------------------------------------------------------- |
-| [Disclaimer](#disclaimer)                                 |
-| [Why run a node?](#why-run-a-node)                        |
-| [Installation](#installation)                             |
-| [Starting the node](#running-the-node)                     |
+| Contents                                                                               |
+| -------------------------------------------------------------------------------------- |
+| [Disclaimer / ](#disclaimer)                                                           |
+| [Why should I run a node?](#why--should-i-run-a-node)                                  |
+| [Installation](#installation)                                                          |
+| [Running GoShimmer](#running-goshimmer)                                                 |
+| [Manage GoShimmer](#manage-goshimmer)                                                 |
 | [Setup the monitoring dashboard (Grafana and Prometheus)](#setup-monitoring-dashboard) |
 
 # Disclaimer
@@ -16,7 +17,7 @@ We want to emphasize that running a GoShimmer node requires proper knowledge in 
 
 Do not plan to run any production level services on your node/network.
 
-# Why run a node?
+# Why should I run a node?
 
 Running a node in the GoShimmer testnet helps us in the following ways:
 * It increases the amount of nodes in the network and thus lets it form a more realistic network.
@@ -219,7 +220,7 @@ It is important that the ports are correctly mapped so that the node for example
 
 > If the UDP NAT mapping is not configured correctly, GoShimmer will terminate with an error message stating to check the NAT configuration
 
-# Running the node
+# Running GoShimmer
 
 Within the `/opt/goshimmer` folder where the `docker-compose.yml` resides, simply execute:
 ```
@@ -302,7 +303,7 @@ GoShimmer also exposes an HTTP API. To check whether that works correctly, you c
 }
 ```
 
-## Manage GoShimmer installation
+# Manage GoShimmer
 
 ##### Stopping the node
 ```
@@ -333,7 +334,7 @@ $ docker logs goshimmer > log.txt
 
 # Setup Monitoring Dashboard
 
-## Add Prometheus and Grafana Containers to `docker-compose.yml`
+#### Add Prometheus and Grafana Containers to `docker-compose.yml`
 Append the following to the previously described `docker-compose.yml` file:
 ```yaml
   prometheus:
@@ -368,7 +369,7 @@ Append the following to the previously described `docker-compose.yml` file:
     networks:
       - outside
 ```
-## Create Prometheus config
+#### Create Prometheus config
 1. Create a `prometheus/data` directory in `/opt/goshimmer`:
 ```
 $ cd /opt/goshimmer
@@ -391,7 +392,7 @@ scrape_configs:
 ```
 $ chmod -R 777 prometheus
 ```
-## Create Grafana configs
+#### Create Grafana configs
 1. Create necessary config dirs in `/opt/goshimmer/`.
 ```
 $ mkdir -p grafana/provisioning/datasources grafana/provisioning/dashboards grafana/provisioning/notifiers
@@ -456,7 +457,7 @@ $ cp local_dashboard.json grafana/dashboards
 ```
 $ chmod -R 777 grafana
 ```
-## Run GoShimmer with Prometheus and Grafana:
+#### Run GoShimmer with Prometheus and Grafana:
 ```
 $ docker-compose up -d
 ```
