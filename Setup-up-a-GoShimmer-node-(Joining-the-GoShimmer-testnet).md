@@ -4,13 +4,13 @@ This page describes how to setup your own GoShimmer node in the Goshimmer testne
 
 | Contents                                                                        |
 |:------------------------------------------------------------------------------- |
-| [Why should I run a node?](#why-should-i-run-a-node-?)                           |
+| [Why you should run a node](#why-you-should-run-a-node)                           |
 | [Installing GoShimmer with Docker](#installing-goshimmer-with-docker)           |
 | [Running the GoShimmer node](#running-the-goshimmer-node)                       |
 | [Managing the GoShimmer node lifecycle](#managing-the-goshimmer-node-lifecycle) |
 | [Setting up the Grafana dashboard](#setting-up-the-grafana-dashboard)           |
 
-# Why should I run a node?
+# Why you should run a node
 
 Running a node in the GoShimmer testnet helps us in the following ways:
 * It increases the amount of nodes in the network and thus lets it form a more realistic network.
