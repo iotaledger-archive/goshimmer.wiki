@@ -3,7 +3,18 @@ GoShimmer is shipped with its internal node dashboard that you can reach at `127
 
 Node operators who wish to have more insights into what is happening within their node have the option to enable a [Prometheus](https://prometheus.io/) exporter plugin that gathers important metrics about their node. To visualize these metrics, a [Grafana Dashboard](https://grafana.com/oss/grafana/) is utilized.
 
-# Setting up
+# Setting up (run Goshimmer from a VPS)
+To enable the **Monitoring Dashboard** for a GoShimmer node running from a VPS as described [here](https://github.com/iotaledger/goshimmer/wiki/Setup-up-a-GoShimmer-node-(Joining-the-GoShimmer-testnet)), you need to carry out some additional steps.
+1. Edit `docker-compose.yml`
+   TODO
+2. Create Prometheus config.
+   TODO
+3. Create Grafana config.
+   TODO
+4. Run `docker-compose up`.
+   TODO
+
+# Setting up (run Goshimmer from your home machine)
 Depending on how you run your GoShimmer node, there are different ways to set up the **Monitoring Dashboard**.
 ## Docker
 One of the easiest ways to run a node is to use [Docker](https://www.docker.com/). To automatically launch GoShimmer and the Monitoring Dashboard with docker, follow these steps:
