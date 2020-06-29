@@ -4,7 +4,7 @@ This page describes how to setup your own GoShimmer node in the Goshimmer testne
 | --------------------------------------------------------- |
 | [Disclaimer](#disclaimer)                                 |
 | [Why run a node?](#why-run-a-node)                        |
-| [Installation on a Linux VPS](#installation)                             |
+| [Installation](#installation)                             |
 | [Starting the node](#running-the-node)                     |
 | [Setup the monitoring dashboard (Grafana and Prometheus)](#setup-monitoring-dashboard) |
 
