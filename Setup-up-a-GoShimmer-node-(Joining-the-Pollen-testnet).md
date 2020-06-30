@@ -154,7 +154,7 @@ networks:
 
 services:
   goshimmer:
-    image: iotaledger/goshimmer:0.2.0
+    image: iotaledger/goshimmer:v0.2.0
     container_name: goshimmer
     hostname: goshimmer
     restart: unless-stopped
