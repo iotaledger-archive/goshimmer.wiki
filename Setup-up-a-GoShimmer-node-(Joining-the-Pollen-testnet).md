@@ -204,8 +204,8 @@ Note how we are setting up NATs for different ports:
 | 14626 | Autopeering    | UDP      |
 | 14666 | Gossip         | TCP      |
 | 10895 | FPC            | TCP/HTTP |
-| 8080  | Dashboard      | TCP/HTTP |
-| 8081  | HTTP API       | TCP/HTTP |
+| 8080  | HTTP API      | TCP/HTTP |
+| 8081  | Dashboard       | TCP/HTTP |
 | 6061  | pprof HTTP API | TCP/HTTP |
 
 It is important that the ports are correctly mapped so that the node for example actively participates in FPC votes or can gain inbound neighbors.
