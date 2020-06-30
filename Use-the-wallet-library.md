@@ -7,6 +7,8 @@ You can have a look at its source code to have an idea about how the wallet libr
 
 The cli-wallet supports the following commands:
 
+![](https://puu.sh/G26Oo/07fd1ae32f.png)
+
 * **init**: initialises the wallet by generating for you a seed (if not present already). It also creates a config.json file (if not present already) containing the web-API url of the GoShimmer node used to interact with the network.
 * **balance**: shows your balance.
 * **address**: manages your addresses (list all spent/unspent ones) and can be used to generate receive address.
