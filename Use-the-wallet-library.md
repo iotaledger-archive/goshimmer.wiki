@@ -7,10 +7,10 @@ You can have a look at its source code to have an idea about how the wallet libr
 
 The cli-wallet supports the following commands:
 
-* **init**: initialise the wallet by generating for you a seed (if not present already). It also creates a config.json file (if not present already) containing the web-API url of the GoShimmer node used to interact with the network.
-* **balance**: show your balance.
-* **address**: manage your addresses (list all spent/unspent ones) and can be used to generate receive address.
+* **init**: initialises the wallet by generating for you a seed (if not present already). It also creates a config.json file (if not present already) containing the web-API url of the GoShimmer node used to interact with the network.
+* **balance**: shows your balance.
+* **address**: manages your addresses (list all spent/unspent ones) and can be used to generate receive address.
 * **send-funds**: allows to send funds to a given address.
 * **create-asset**: allows to create a new asset given a name, symbol and the amount of tokens.
-* **request-funds**: leverage on the faucet dApp to ask for funds.
+* **request-funds**: leverages on the faucet dApp to ask for funds.
 * help 
