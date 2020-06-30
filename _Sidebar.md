@@ -1,3 +1,5 @@
+![](https://github.com/iotaledger/goshimmer/raw/develop/images/GoShimmer.png)
+
 Contents
 * [Home / FAQ](https://github.com/iotaledger/goshimmer/wiki)
 * Client Library
