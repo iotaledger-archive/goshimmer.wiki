@@ -13,6 +13,9 @@ GoShimmer is a research and engineering project from the IOTA Foundation seeking
 ### What kind of confirmation time can I expect?
 Since non conflicting transactions aren't even voted up on, they materialize after 2x the average network delay parameter we set. This means that a transaction usually confirms within a time boundary of ~10 seconds.
 
+### Where can I see the state of the Pollen testnet?
+You can access the global analysis dashboard [here](http://ressims.iota.cafe:28080/autopeering) showcasing the network graph and active ongoing votes on conflicts.
+
 ### How much TPS can GoShimmer sustain?
 The transactions per second metric is irrelevant for the current development state of GoShimmer. We are evaluating components from Coordicide and aren't currently interested in squeezing out every little ounce of performance. Meaning, we value simplicity over optimization since the primary goal is to evaluate Coordicide components. Even if we would put out a TPS number, it would simply not reflect an actual metric in a finished production ready node software. 
 
