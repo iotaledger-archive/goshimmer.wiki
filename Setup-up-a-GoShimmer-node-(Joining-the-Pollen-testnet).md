@@ -157,6 +157,7 @@ services:
     image: iotaledger/goshimmer:0.2.0
     container_name: goshimmer
     hostname: goshimmer
+    restart: unless-stopped
     volumes:
       - "./db:/db"   
       - "/etc/localtime:/etc/localtime:ro"
@@ -175,8 +176,8 @@ services:
       - "0.0.0.0:6061:6061/tcp"
     environment:
       - DATABASE_DIRECTORY=/db
-      - ANALYSIS_CLIENT_SERVERADDRESS=<ANALYSIS SERVER>
-      - AUTOPEERING_ENTRYNODES=<ADD ENTRY NODE SERVER>
+      - ANALYSIS_CLIENT_SERVERADDRESS=ressims.iota.cafe:21888
+      - AUTOPEERING_ENTRYNODES=2PV5487xMw5rasGBXXWeqSi4hLz7r19YBt8Y1TGAsQbj@ressims.iota.cafe:15626
       - AUTOPEERING_PORT=14626
       - DASHBOARD_BINDADDRESS=0.0.0.0:8081
       - GOSSIP_PORT=14666
@@ -191,7 +192,7 @@ services:
       --node.enablePlugins=remotelog,networkdelay,spammer,prometheus
       --logger.level=info
       --logger.disableEvents=false
-      --logger.remotelog.serverAddress=<REPLACE WITH REMOTE LOG SERVER>
+      --logger.remotelog.serverAddress=ressims.iota.cafe:5213
     networks:
       - outside
 ```
