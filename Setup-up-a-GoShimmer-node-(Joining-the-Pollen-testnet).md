@@ -159,7 +159,7 @@ services:
     hostname: goshimmer
     restart: unless-stopped
     volumes:
-      - "./db:/db"   
+      - "./db:/tmp/mainnetdb:rw"   
       - "/etc/localtime:/etc/localtime:ro"
     ports:
       # Autopeering 
@@ -175,7 +175,6 @@ services:
       # pprof profiling
       - "0.0.0.0:6061:6061/tcp"
     environment:
-      - DATABASE_DIRECTORY=/db
       - ANALYSIS_CLIENT_SERVERADDRESS=ressims.iota.cafe:21888
       - AUTOPEERING_ENTRYNODES=2PV5487xMw5rasGBXXWeqSi4hLz7r19YBt8Y1TGAsQbj@ressims.iota.cafe:15626
       - AUTOPEERING_PORT=14626
