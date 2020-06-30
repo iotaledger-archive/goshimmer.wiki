@@ -7,7 +7,7 @@ Contents
 * Tutorials
    * [Setting up a GoShimmer node](https://github.com/iotaledger/goshimmer/wiki/Setup-up-a-GoShimmer-node-(Joining-the-pollen-testnet))
    * [Obtaining tokens from the faucet](https://github.com/iotaledger/goshimmer/wiki/How-to-obtain-tokens-from-the-faucet)
-   * [The wallet library](https://github.com/iotaledger/goshimmer/wiki/Use-the-wallet-library)
+   * [The wallet library](https://github.com/iotaledger/goshimmer/wiki/The-wallet-library)
    * [Writing a dApp](https://github.com/iotaledger/goshimmer/wiki/How-to-create-a-simple-dApp)
  * Concepts
    * [Glossary](https://github.com/iotaledger/goshimmer/wiki/Glossary)
