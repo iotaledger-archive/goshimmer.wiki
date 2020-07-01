@@ -79,17 +79,14 @@ $ add-apt-repository \
    stable"
 ```
 
-Update the package index and finally install docker:
+Update the package index:
 ```
 $ apt update
-Hit:1 http://mirror.hetzner.de/ubuntu/packages focal InRelease
-Hit:2 http://mirror.hetzner.de/ubuntu/packages focal-updates InRelease   
-...
-Reading package lists... Done
-Building dependency tree       
-Reading state information... Done
-All packages are up to date.
-root@ubuntu-4gb-hel1-1:~# apt-get install docker-ce docker-ce-cli containerd.io
+```
+
+And finally install docker:
+```
+$ apt-get install docker-ce docker-ce-cli containerd.io
 ```
 
 Check whether docker is running by executing `docker ps`:
@@ -144,7 +141,7 @@ $ nano docker-compose.yml
 ```
 
 and add following content:
-```
+```yaml
 version: '3.3'
 
 networks:
@@ -327,7 +324,7 @@ $ docker logs goshimmer > log.txt
 # Setting up the Grafana dashboard
 
 #### Add Prometheus and Grafana Containers to `docker-compose.yml`
-Append the following to the previously described `docker-compose.yml` file:
+Append the following to the previously described `docker-compose.yml` file (make sure to also copy the space in front of "prometheus"):
 ```yaml
   prometheus:
     image: prom/prometheus:latest
