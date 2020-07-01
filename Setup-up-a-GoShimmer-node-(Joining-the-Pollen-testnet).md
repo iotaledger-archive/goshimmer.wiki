@@ -301,13 +301,14 @@ $ docker-compose stop
 
 ##### Resetting the node
 ```
-$ docker-compose stop
-$ docker-compose rm -f
+$ docker-compose down
 ```
 
 ##### Upgrading the node
-Same as "Resetting the node" then ensure that the image version in the `docker-compose.yml` is `latest`, delete the content within `db` and then start the node with:
+**Ensure that the image version in the `docker-compose.yml` is `latest`** then executing following commands:
 ```
+$ docker-compose down
+$ rm db/*
 $ docker-compose pull
 $ docker-compose up -d
 ```
