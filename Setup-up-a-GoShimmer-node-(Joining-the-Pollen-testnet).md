@@ -151,7 +151,7 @@ networks:
 
 services:
   goshimmer:
-    image: iotaledger/goshimmer:v0.2.0
+    image: iotaledger/goshimmer:latest
     container_name: goshimmer
     hostname: goshimmer
     restart: unless-stopped
@@ -306,8 +306,9 @@ $ docker-compose rm -f
 ```
 
 ##### Upgrading the node
-Same as "Resetting the node" then change the image version in the `docker-compose.yml`, delete the content within `db` and then start the node with:
+Same as "Resetting the node" then ensure that the image version in the `docker-compose.yml` is `latest`, delete the content within `db` and then start the node with:
 ```
+$ docker-compose pull
 $ docker-compose up -d
 ```
 
