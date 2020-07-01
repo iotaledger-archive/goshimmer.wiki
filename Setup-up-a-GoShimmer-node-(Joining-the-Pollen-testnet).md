@@ -305,7 +305,7 @@ $ docker-compose down
 ```
 
 ##### Upgrading the node
-**Ensure that the image version in the `docker-compose.yml` is `latest`** then executing following commands:
+**Ensure that the image version in the `docker-compose.yml` is `latest`** then execute following commands:
 ```
 $ docker-compose down
 $ rm db/*
