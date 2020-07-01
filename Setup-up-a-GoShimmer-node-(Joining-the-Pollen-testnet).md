@@ -324,7 +324,7 @@ $ docker logs goshimmer > log.txt
 # Setting up the Grafana dashboard
 
 #### Add Prometheus and Grafana Containers to `docker-compose.yml`
-Append the following to the previously described `docker-compose.yml` file (make sure to also copy the space in front of "prometheus"):
+Append the following to the previously described `docker-compose.yml` file (**make sure to also copy the space in front of "prometheus"/the entire whitespace**):
 ```yaml
   prometheus:
     image: prom/prometheus:latest
