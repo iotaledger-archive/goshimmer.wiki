@@ -81,7 +81,7 @@ $ add-apt-repository \
 
 Update the package index:
 ```
-$ apt update
+$ apt-get update
 ```
 
 And finally install docker:
