@@ -12,3 +12,5 @@ Contents
  * Concepts
    * [Glossary](https://github.com/iotaledger/goshimmer/wiki/Glossary)
    * [Layers](https://github.com/iotaledger/goshimmer/wiki/Layers)
+* Team Resources
+   * [How to do a release](https://github.com/iotaledger/goshimmer/wiki/How-to-do-a-release)
