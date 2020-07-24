@@ -7,4 +7,4 @@ You can have a look at its source code to have an idea about how the wallet libr
 
 The cli-wallet supports the following commands:
 
-![](https://puu.sh/G26Oo/07fd1ae32f.png)
+![cli-wallet](https://user-images.githubusercontent.com/11289354/88368467-b8703e00-cdc0-11ea-83b2-757c8b9e25c8.png)
