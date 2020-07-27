@@ -10,6 +10,7 @@ Contents
    * [The wallet library](https://github.com/iotaledger/goshimmer/wiki/The-wallet-library)
    * [Writing a dApp](https://github.com/iotaledger/goshimmer/wiki/How-to-create-a-simple-dApp)
    * [How to run a sync beacon](https://github.com/iotaledger/goshimmer/wiki/How-to-run-a-sync-beacon)
+   * [How to configure followed sync beacon nodes](https://github.com/iotaledger/goshimmer/wiki/How-to-configure-followed-sync-beacon-nodes)
  * Concepts
    * [Glossary](https://github.com/iotaledger/goshimmer/wiki/Glossary)
    * [Layers](https://github.com/iotaledger/goshimmer/wiki/Layers)
