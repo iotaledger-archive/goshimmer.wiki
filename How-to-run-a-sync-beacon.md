@@ -19,7 +19,7 @@ You may also configure how often your node should send a sync beacon with `broad
 ...
   },
   "syncbeacon": {
-    "broadcastInterval": 10
+    "broadcastInterval": 30
   },
 ...
 ```
