@@ -25,3 +25,8 @@ To configure the quorum size, use the `syncPercentage` config parameter:
   },
 ```
 If you don't specify `syncPercentage` in your config, or it is outside the [0.5, 1.0] interval, the quorum size will default to `0.5` (50%).
+
+## Observe synced status on your local dashboard
+Your node dashboard will display the `synced` information related to the nodes that you follow. You can see the latest beacons which were used to derive the synced status, and the time of their issuance.
+
+![Sync status on local dashboard](https://i.imgur.com/4QXwhyJ.png)
