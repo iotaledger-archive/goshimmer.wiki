@@ -9,6 +9,7 @@ Contents
    * [Obtaining tokens from the faucet](https://github.com/iotaledger/goshimmer/wiki/How-to-obtain-tokens-from-the-faucet)
    * [The wallet library](https://github.com/iotaledger/goshimmer/wiki/The-wallet-library)
    * [Writing a dApp](https://github.com/iotaledger/goshimmer/wiki/How-to-create-a-simple-dApp)
+   * [How to run a sync beacon](https://github.com/iotaledger/goshimmer/wiki/How-to-run-a-sync-beacon)
  * Concepts
    * [Glossary](https://github.com/iotaledger/goshimmer/wiki/Glossary)
    * [Layers](https://github.com/iotaledger/goshimmer/wiki/Layers)
