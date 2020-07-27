@@ -7,7 +7,7 @@ There are 3 ways to send a faucet request message to obtain IOTA tokens:
 1. Via the Go client library
 2. Via the HTTP API directly
 3. Requesting tokens via the GoShimmer web dashboard
-4. Via the pollen-wallet
+4. Via the wallet
 
 ### Via the Go client library
 Follow the instructions in [Use the API](https://github.com/iotaledger/goshimmer/wiki/Client-Lib:-Interaction-with-layers#use-the-api) to set up the API instance. 
@@ -50,8 +50,10 @@ You can then use the link provided below to check the funds on your supplied add
 
 <img src="https://user-images.githubusercontent.com/11289354/85510396-d9127000-b629-11ea-8d5c-d5bb10d7c34a.png" width="650">
 
-### Via the pollen wallet
-Follow the instructions in [pollen-wallet](https://github.com/iotaledger/pollen-wallet/tree/master) to build and execute the wallet. 
+### Via the wallet
+Currently, there are two GUI wallets to use, one from the community member [Dr-Electron ElectricShimmer](https://github.com/Dr-Electron/ElectricShimmer) and another from the foundation [pollen-wallet](https://github.com/iotaledger/pollen-wallet/tree/master). You can request funds from the faucet with these two implementations.
+
+As for pollen-wallet, follow the instructions in [pollen-wallet](https://github.com/iotaledger/pollen-wallet/tree/master) to build and execute the wallet.
 
 You can request funds by pressing the `Request Funds` in the wallet.
 
