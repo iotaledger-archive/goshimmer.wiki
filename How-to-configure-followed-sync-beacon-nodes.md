@@ -12,7 +12,7 @@ To configure which nodes to follow, you have to specify their public key in your
     ]
   },
 ```
-If you don't specify any nodes in your config, your node will only follow two predefined sync beacons.
+If you don't specify any nodes in your config, your node will only follow two predefined sync beacon nodes.
 ## Configure sync quorum size
 To configure the quorum size, use the `syncPercentage` config parameter:
 ```
