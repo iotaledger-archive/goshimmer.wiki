@@ -193,6 +193,8 @@ services:
       - outside
 ```
 
+> If performance is a concern, you can also run your containers with `network_mode: "host"`, however, you must then adjust the hostnames in the configs for the corresponding containers and perhaps also create some iptable rules to block traffic from outside accessing your services directly.
+
 Note how we are setting up NATs for different ports:
 
 
