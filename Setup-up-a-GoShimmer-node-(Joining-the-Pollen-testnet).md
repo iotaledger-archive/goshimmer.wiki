@@ -234,24 +234,9 @@ $ docker logs -f --since=1m goshimmer
 
 ### Syncing
 
-When the node starts for the first time, it must synchronize its state with the rest of the network. In the log, you should find lines similar to the following output:
-```
-2020-06-26T16:26:05+02:00	INFO	Sync	sync/plugin.go:195	added message 4yJMX2MDap as anchor point (1 of 3 collected)
-2020-06-26T16:26:05+02:00	INFO	Sync	sync/plugin.go:195	added message 5TRCjD7PkB as anchor point (2 of 3 collected)
-2020-06-26T16:26:05+02:00	INFO	Sync	sync/plugin.go:195	added message 5kgZXF9rTS as anchor point (3 of 3 collected)
-```
-GoShimmer uses anchor points (first seen messages after starting the node) to determine whether it is synchronized. When all anchor point messages become solid (meaning their past history is known), the node sets itself as synchronized.
+When the node starts for the first time, it must synchronize its state with the rest of the network. GoShimmer currently uses a sync beacon mechanism to help nodes determine their synced status and help syncing messages.
 
-After the anchor points become solid, the node monitors itself for desynchronization:
-```
-2020-06-26T16:29:08+02:00	INFO	Sync	sync/plugin.go:205	anchor message 5kgZXF9rTS has become solid
-2020-06-26T16:29:08+02:00	INFO	Sync	sync/plugin.go:205	anchor message 5TRCjD7PkB has become solid
-2020-06-26T16:29:08+02:00	INFO	Sync	sync/plugin.go:205	anchor message 4yJMX2MDap has become solid
-2020-06-26T16:29:08+02:00	INFO	Sync	sync/plugin.go:237	all anchor messages have become solid, marking node as synced
-2020-06-26T16:29:08+02:00	INFO	Sync	sync/plugin.go:113	monitoring for desynchronization
-```
-
-Depending on how old the network is, the synchronization process can take several minutes to hours, since the node is actually synchronizing back to the genesis message.
+Follow these links to learn more about [how sync beacons work, why you should run sync beacons](https://github.com/iotaledger/goshimmer/wiki/How-to-run-a-sync-beacon#what-is-a-sync-beacon) on your node and how to [configure your node to listen to certain sync beacons](https://github.com/iotaledger/goshimmer/wiki/How-to-configure-followed-sync-beacon-nodes).
 
 #### Dashboard
 The dashboard of your GoShimmer node should be accessible via `http://<your-ip>:8081`. If your node is still synchronizing, you might see a higher inflow of MPS.
