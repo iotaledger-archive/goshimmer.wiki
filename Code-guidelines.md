@@ -9,6 +9,7 @@ package example
 
 import (
     "errors"
+    "3rdPartyLibrary"
 
     "golang.org/x/xerrors"
 )
