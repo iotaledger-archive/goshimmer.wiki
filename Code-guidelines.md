@@ -13,7 +13,7 @@ import (
     "golang.org/x/xerrors"
 )
 
-// define error variables to make errors identifiable
+// define error variables to make errors identifiable (sentinel errors)
 var ErrSentinel = errors.New("identifiable error")
 
 // turn anonymous 3rd party errors into identifiable ones
