@@ -16,3 +16,4 @@ Contents
    * [Layers](https://github.com/iotaledger/goshimmer/wiki/Layers)
 * Team Resources
    * [How to do a release](https://github.com/iotaledger/goshimmer/wiki/How-to-do-a-release)
+   * [Code Guidelines](https://github.com/iotaledger/goshimmer/wiki/Code-guidelines)
