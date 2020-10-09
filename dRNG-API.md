@@ -1,3 +1,5 @@
+The dRNG module provides API to retrieve both information on the committees as well as the latest randomness.
+
 ```bash
 curl --request GET \
   --url http://<address>:<port>/drng/info/committee
