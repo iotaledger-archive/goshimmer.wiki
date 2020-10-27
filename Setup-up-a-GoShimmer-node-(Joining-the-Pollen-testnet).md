@@ -174,7 +174,6 @@ services:
       - "0.0.0.0:6061:6061/tcp"
     environment:
       - ANALYSIS_CLIENT_SERVERADDRESS=ressims.iota.cafe:21888
-      - AUTOPEERING_ENTRYNODES=2PV5487xMw5rasGBXXWeqSi4hLz7r19YBt8Y1TGAsQbj@ressims.iota.cafe:15626
       - AUTOPEERING_PORT=14626
       - DASHBOARD_BINDADDRESS=0.0.0.0:8081
       - GOSSIP_PORT=14666
@@ -185,6 +184,7 @@ services:
       - PROMETHEUS_BINDADDRESS=0.0.0.0:9311
     command: >
       --skip-config=true
+      --autopeering.entryNodes=2PV5487xMw5rasGBXXWeqSi4hLz7r19YBt8Y1TGAsQbj@ressims.iota.cafe:15626,5EDH4uY78EA6wrBkHHAVBWBMDt7EcksRq6pjzipoW15B@entrynode.alphanet.tanglebay.org:14656
       --node.disablePlugins=
       --node.enablePlugins=remotelog,networkdelay,spammer,prometheus
       --logger.level=info
