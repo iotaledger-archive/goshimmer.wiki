@@ -84,7 +84,7 @@ Update the package index:
 $ apt-get update
 ```
 
-And finally install docker:
+And finally, install docker:
 ```
 $ apt-get install docker-ce docker-ce-cli containerd.io
 ```
