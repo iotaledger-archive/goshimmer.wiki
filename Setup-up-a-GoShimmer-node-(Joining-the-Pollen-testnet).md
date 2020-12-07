@@ -89,6 +89,12 @@ And finally, install docker:
 $ apt-get install docker-ce docker-ce-cli containerd.io
 ```
 
+On windows-subsystem for Linux (WSL2) it may be necessary to start docker seperately:
+```
+$ /etc/init.d/docker start
+```
+Note, this may not work on WSL1.
+
 Check whether docker is running by executing `docker ps`:
 ```
 $ docker ps
