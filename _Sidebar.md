@@ -5,7 +5,7 @@ Contents
 * Client Library
    * [Interaction with layers (HTTP API)](https://github.com/iotaledger/goshimmer/wiki/Client-Lib:-Interaction-with-layers)
 * Documentation
-   * [Docker-private-network] https://github.com/iotaledger/goshimmer/wiki/Docker-private-network
+   * [Docker-private-network](https://github.com/iotaledger/goshimmer/wiki/Docker-private-network)
 * Tutorials
    * [Setting up a GoShimmer node](https://github.com/iotaledger/goshimmer/wiki/Setup-up-a-GoShimmer-node-(Joining-the-pollen-testnet))
    * [Obtaining tokens from the faucet](https://github.com/iotaledger/goshimmer/wiki/How-to-obtain-tokens-from-the-faucet)
