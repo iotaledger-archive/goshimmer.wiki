@@ -201,3 +201,98 @@ The color will then be equivalent to the transaction ID.
 
 Note that coloring tokens doesn't increase/decrease the supply of tokens by any means. It merely colors the tokens and it is up to applications to interpret their intend.
 
+# Mana APIs
+
+#### Get Own Mana
+You can get the access and consensus mana of the node this API client is communicating with.
+
+```
+manas, err := goshimAPI.GetOwnMana()
+if err != nil {
+    // return error
+}
+
+// print the node ID
+fmt.Println("full ID: ", manas.NodeID, "short ID: ", manas.ShortNodeID)
+
+// get access mana of the node
+fmt.Println("access mana: ", manas.Access, "access mana updated time: ", manas.AccessTimestamp)
+
+// get consensus mana of the node
+fmt.Println("consensus mana: ", manas.Consensus, "consensus mana updated time: ", manas.ConsensusTimestamp)
+
+```
+
+#### Get Mana of a node with its full nodeID
+You can get the access and consensus mana of a node with its full nodeID.
+**Note**: Both full ID and short ID are Base58 strings, the short ID only contains the first 8 bytes of the identity.
+
+```
+manas, err := goshimAPI.GetManaFullNodeID("2GtxMQD94KvDH1SJPJV7icxofkyV1njuUZKtsqKmtux5")
+if err != nil {
+    // return error
+}
+
+// print the node ID
+fmt.Println("full ID: ", manas.NodeID, "short ID: ", manas.ShortNodeID)
+
+// get access mana of the node
+fmt.Println("access mana: ", manas.Access, "access mana updated time: ", manas.AccessTimestamp)
+
+// get consensus mana of the node
+fmt.Println("consensus mana: ", manas.Consensus, "consensus mana updated time: ", manas.ConsensusTimestamp)
+
+```
+
+#### Get Mana of a node with its short nodeID
+You can get the access and consensus mana of a node with its short nodeID.
+
+```
+manas, err := goshimAPI.GetMana("4AeXyZ26e4G")
+if err != nil {
+    // return error
+}
+
+// print short node ID
+fmt.Println("short ID: ", manas.ShortNodeID)
+
+// get access mana of the node
+fmt.Println("access mana: ", manas.Access)
+
+// get consensus mana of the node
+fmt.Println("consensus mana: ", manas.Consensus)
+
+```
+
+#### Get Mana of every node
+Get the mana perception of the node in the network.
+You can retrieve the full/short node ID, consensus mana, access mana of each node, and the mana updated time.
+
+```
+manas, err := goshimAPI.GetAllMana()
+if err != nil {
+    // return error
+}
+
+// mana updated time
+fmt.Println("access mana updated time: ", manas.AccessTimestamp)
+fmt.Println("consensus mana updated time: ", manas.ConsensusTimestamp)
+
+// get access mana of each node
+for _, m := range manas.Access {
+    fmt.Println("full node ID: ", m.NodeID, "short node ID:", m.ShortNodeID, "access mana: ", m.Mana)
+}
+
+// get consensus mana of each node
+for _, m := range manas.Consensus {
+    fmt.Println("full node ID: ", m.NodeID, "short node ID:", m.ShortNodeID, "consensus mana: ", m.Mana)
+}
+```
+
+#### GetManaPercentile
+#### GetOnlineAccessMana / GetOnlineConsensusMana
+#### GetNHighestAccessMana / GetNHighestConsensusMana
+#### GetPending
+#### GetPastConsensusManaVector
+#### GetPastConsensusVectorMetadata
+#### GetConsensusEventLogs
