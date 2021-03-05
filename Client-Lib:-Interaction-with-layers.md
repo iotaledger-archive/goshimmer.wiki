@@ -289,10 +289,144 @@ for _, m := range manas.Consensus {
 }
 ```
 
-#### GetManaPercentile
-#### GetOnlineAccessMana / GetOnlineConsensusMana
-#### GetNHighestAccessMana / GetNHighestConsensusMana
-#### GetPending
-#### GetPastConsensusManaVector
-#### GetPastConsensusVectorMetadata
-#### GetConsensusEventLogs
+#### Get Mana percentile
+To learn the top percentile the node belongs to relative to the network in terms of mana.
+The input should be a full node ID.
+
+```
+mana, err := goshimAPI.GetManaPercentile("2GtxMQD94KvDH1SJPJV7icxofkyV1njuUZKtsqKmtux5")
+if err != nil {
+    // return error
+}
+
+// mana updated time
+fmt.Println("access mana percentile: ", mana.Access, "access mana updated time: ", manas.AccessTimestamp)
+fmt.Println("consensus mana percentile: ", mana.Consensus, "consensus mana updated time: ", manas.ConsensusTimestamp)
+```
+
+#### Get online access/consensus mana of nodes
+You can get a sorted list of online access/consensus mana of nodes, sorted from the highest mana to the lowest.
+The highest mana node has OnlineRank 1, and increases 1 by 1 for the following nodes. 
+
+```
+// online access mana
+accessMana, err := goshimAPI.GetOnlineAccessMana()
+if err != nil {
+    // return error
+}
+
+for _, m := accessMana.Online {
+    fmt.Println("full node ID: ", m.ID, "mana rank: ", m.OnlineRank, "access mana: ", m.Mana)
+}
+
+// online consensus mana
+consensusMana, err := goshimAPI.GetOnlineConsensusMana()
+if err != nil {
+    // return error
+}
+
+for _, m := consensusMana.Online {
+    fmt.Println("full node ID: ", m.ID, "mana rank: ", m.OnlineRank, "consensus mana: ", m.Mana)
+}
+
+```
+
+#### Get the top N highest access/consensus Mana nodes
+You can get the N highest access/consensus mana holders in the network, sorted in descending order.
+
+```
+// get the top 5 highest access mana nodes
+accessMana, err := goshimAPI.GetNHighestAccessMana(5)
+if err != nil {
+    // return error
+}
+
+for _, m := accessMana.Nodes {
+    fmt.Println("full node ID: ", m.NodeID, "access mana: ", m.Mana)
+}
+
+// get the top 5 highest consensus mana nodes
+consensusMana, err := goshimAPI.GetNHighestConsensusMana(5)
+if err != nil {
+    // return error
+}
+
+for _, m := consensusMana.Nodes {
+    fmt.Println("full node ID: ", m.ID, "consensus mana: ", m.Mana)
+}
+
+```
+
+#### Get the pending mana of an output
+You can get the mana (bm2) that will be pledged by specific output.
+
+```
+res, err := goshimAPI.GetPending(5)
+if err != nil {
+    // return error
+}
+
+// get the amount of mana
+fmt.Println("mana be pledged: ", res.Mana)
+fmt.Println("the timestamp of the output (decay duration)", res.Timestamp)
+```
+
+#### Get the consensus Mana vector
+Get the consensus base mana vector of a time (int64) in the past.
+
+```
+res, err := goshimAPI.GetPastConsensusManaVector(1614924295)
+if err != nil {
+    // return error
+}
+
+// the mana vector of each node
+for _, m := range res.Consensus {
+    fmt.Println("node ID:", m.NodeID, "consensus mana: ", m.Mana)
+}
+```
+
+#### Get the consensus Mana vector metadata
+Get the consensus base mana vector metadata at the given time (int64).
+
+```
+res, err := goshimAPI.GetPastConsensusVectorMetadata(1614924295)
+if err != nil {
+    // return error
+}
+
+fmt.Println("consensus mana metadata: ", res.Metadata)
+```
+
+#### Get consensus event logs
+Get the consensus event logs of the given node IDs.
+
+```
+res, err := goshimAPI.GetConsensusEventLogs([]string{"2GtxMQD94KvDH1SJPJV7icxofkyV1njuUZKtsqKmtux5"})
+if err != nil {
+    // return error
+}
+
+for nodeID, e := range res.Logs {
+    fmt.Println("node ID:", nodeID)
+    
+    // pledge logs
+    for _, p := e.Pledge {
+        fmt.Println("mana type: ", p.ManaType)
+        fmt.Println("node ID: ", p.NodeID)
+        fmt.Println("time: ", p.Time)
+        fmt.Println("transaction ID: ", p.TxID)
+        fmt.Println("mana amount: ", p.Amount)
+    }
+
+    // revoke logs
+    for _, r := e.Revoke {
+        fmt.Println("mana type: ", r.ManaType)
+        fmt.Println("node ID: ", r.NodeID)
+        fmt.Println("time: ", r.Time)
+        fmt.Println("transaction ID: ", r.TxID)
+        fmt.Println("mana amount: ", r.Amount)
+        fmt.Println("input ID: ", r.InputID)
+    }
+}
+```
