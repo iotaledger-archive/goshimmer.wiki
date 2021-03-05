@@ -385,19 +385,6 @@ for _, m := range res.Consensus {
     fmt.Println("node ID:", m.NodeID, "consensus mana: ", m.Mana)
 }
 ```
-
-#### Get the consensus Mana vector metadata
-Get the consensus base mana vector metadata at the given time (int64).
-
-```
-res, err := goshimAPI.GetPastConsensusVectorMetadata(1614924295)
-if err != nil {
-    // return error
-}
-
-fmt.Println("consensus mana metadata: ", res.Metadata)
-```
-
 #### Get consensus event logs
 Get the consensus event logs of the given node IDs.
 
