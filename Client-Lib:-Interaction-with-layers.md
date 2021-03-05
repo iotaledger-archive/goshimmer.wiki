@@ -430,3 +430,23 @@ for nodeID, e := range res.Logs {
     }
 }
 ```
+
+#### Get a list of allowed mana pledge nodes
+This returns the list of allowed mana pledge node IDs.
+
+```
+res, err := goshimAPI.GetAllowedManaPledgeNodeIDs()
+if err != nil {
+    // return error
+}
+
+// print the list of nodes that access mana is allowed to be pledged to
+for _, id := range res.Access.Allowed {
+    fmt.Println("node ID:", id)
+}
+
+// print the list of nodes that consensus mana is allowed to be pledged to
+for _, id := range res.Consensus.Allowed {
+    fmt.Println("node ID:", id)
+}
+```
