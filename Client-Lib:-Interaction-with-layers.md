@@ -358,10 +358,10 @@ for _, m := consensusMana.Nodes {
 ```
 
 #### Get the pending mana of an output
-You can get the mana (bm2) that will be pledged by specific output.
+You can get the mana (bm2) that will be pledged by a given output.
 
 ```
-res, err := goshimAPI.GetPending(5)
+res, err := goshimAPI.GetPending("4a5KkxVfsdFVbf1NBGeGTCjP8Ppsje4YFQg9bu5YGNMSJK1")
 if err != nil {
     // return error
 }
