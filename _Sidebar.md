@@ -4,8 +4,7 @@ Contents
 * [Home / FAQ](https://github.com/iotaledger/goshimmer/wiki)
 * Client Library
    * [Interaction with layers (HTTP API)](https://github.com/iotaledger/goshimmer/wiki/Client-Lib:-Interaction-with-layers)
-* Documentation
-   * [Overview](https://github.com/iotaledger/goshimmer/blob/develop/docs/SUMMARY.md)
+* [Documentation](https://github.com/iotaledger/goshimmer/blob/develop/docs/SUMMARY.md)
 * Tutorials
    * [Setting up a GoShimmer node](https://github.com/iotaledger/goshimmer/wiki/Setup-up-a-GoShimmer-node-(Joining-the-pollen-testnet))
    * [Obtaining tokens from the faucet](https://github.com/iotaledger/goshimmer/wiki/How-to-obtain-tokens-from-the-faucet)
