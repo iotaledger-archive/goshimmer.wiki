@@ -1,1 +1,1 @@
-All the steps are described in the [dRNG wiki](https://github.com/iotaledger/drng/wiki).
+This page is now located [here](https://github.com/iotaledger/goshimmer/blob/develop/docs/tutorials/custom_dRNG.md).
