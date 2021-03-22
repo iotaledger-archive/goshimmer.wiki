@@ -1,1 +1,3 @@
-This page is now located at [Home](https://github.com/iotaledger/goshimmer/blob/develop/docs/goshimmer.md) and [FAQ](https://github.com/iotaledger/goshimmer/blob/develop/docs/faq.md).
+The Goshimmer wiki is located at 
+
+http://goshimmer.docs.iota.org/
