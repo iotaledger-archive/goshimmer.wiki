@@ -1,1 +1,1 @@
-Docker private network
+The page is located now [here](https://github.com/iotaledger/goshimmer/blob/develop/docs/tooling/docker_private_network.md).
