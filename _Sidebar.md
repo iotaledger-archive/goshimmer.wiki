@@ -15,6 +15,7 @@ Contents
    * [How to create a static identity](https://github.com/iotaledger/goshimmer/wiki/Create-a-static-identity)
    * [The dRNG API](https://github.com/iotaledger/goshimmer/wiki/dRNG-API)
    * [How to setup a custom dRNG committee](https://github.com/iotaledger/goshimmer/wiki/How-to-create-a-Custom-dRNG-committee)
+   * [Setting up Monitoring Dashboard]()
  * Concepts
    * [Glossary](https://github.com/iotaledger/goshimmer/wiki/Glossary)
    * [Layers](https://github.com/iotaledger/goshimmer/wiki/Layers)
